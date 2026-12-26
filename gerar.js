@@ -155,7 +155,7 @@ function page(file, meta, body) {
 <body class="p-${file.replace('.html', '')}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
-  <a class="brand" href="index.html">${LOGO}<span>Static Launcher</span></a>
+  <a class="brand" href="index.html">${LOGO}<span>Static Launcher <small>${VERSION.replace(/\.0$/, '')}</small></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Principal">
     ${NAV.map(([h, t]) => '<a href="' + h + '"' + (h === file ? ' aria-current="page"' : '') + '>' + t + '</a>').join('\n    ')}

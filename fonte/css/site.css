@@ -543,3 +543,4 @@ body:not(.p-index) .foot .wrap { border-top-color: transparent; }
   .galeria { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .galeria img { width: 84px; height: 84px; }
 }
+.top .brand small { font-size: 0.86em; opacity: 0.78; margin-left: 0.15em; }
