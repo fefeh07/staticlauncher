@@ -1,0 +1,229 @@
+<!--
+titulo: Guia do Static Launcher: instalar, jogar, mods, salas e mais
+descricao: Passo a passo do Static Launcher: como instalar, escolher a versão, pôr mods, criar salas, convidar amigos, trocar a skin, ganhar FPS e resolver problemas.
+-->
+<div class="intro stone">
+  <div class="wrap"><div class="head">
+    <h1>Guia</h1>
+    <p class="lead">Do instalador ao convite para o amigo entrar no seu mundo. Os nomes em negrito são os mesmos que aparecem no launcher.</p>
+  </div></div>
+</div>
+<section class="layer stone guide">
+<div class="wrap doc">
+<nav class="toc" aria-label="Neste guia">
+  <a href="#instalar">Instalar</a>
+  <a href="#primeira-vez">Primeira vez</a>
+  <a href="#contas">Contas</a>
+  <a href="#versao">Escolher a versão</a>
+  <a href="#instancias">Instâncias</a>
+  <a href="#mods">Mods</a>
+  <a href="#texturas">Texturas e shaders</a>
+  <a href="#mundos">Mundos e backups</a>
+  <a href="#servidores">Servidores</a>
+  <a href="#salas">Salas</a>
+  <a href="#amigos">Amigos e convite</a>
+  <a href="#skins">Skins</a>
+  <a href="#desempenho">Desempenho</a>
+  <a href="#design">Design</a>
+  <a href="#atalhos">Atalhos</a>
+  <a href="#problemas">Deu errado?</a>
+  <a href="#arquivos">Onde ficam os arquivos</a>
+</nav>
+<div class="text">
+
+<section id="instalar">
+  <h2>Instalar</h2>
+  <p>Você precisa de Windows 10 ou 11, 64 bits. O instalador tem cerca de 135 MB, e o launcher ocupa uns 570 MB depois de instalado. Cada versão do jogo que você abrir ocupa mais um pouco.</p>
+  <ol>
+    <li>Abra o <b>Static-Launcher-Setup-{{versao}}.exe</b>.</li>
+    <li>Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O aviso aparece porque o instalador ainda não tem assinatura digital.</li>
+    <li>Escolha a pasta e termine. Os atalhos ficam na área de trabalho e no menu Iniciar.</li>
+  </ol>
+  <p>Você não precisa instalar o Java nem o Minecraft antes. O launcher cuida disso.</p>
+</section>
+
+<section id="primeira-vez">
+  <h2>Primeira vez</h2>
+  <ol>
+    <li>Leia e aceite os termos de uso.</li>
+    <li>Crie a sua conta do Static, com nick e senha, ou entre só com um nome.</li>
+    <li>Escolha a versão ao lado do botão <b>Jogar</b>.</li>
+    <li>Clique em <b>Jogar</b>. A primeira abertura de cada versão demora mais, porque o jogo inteiro é baixado. As seguintes são rápidas.</li>
+  </ol>
+  <figure>{{img versoes | Lista de versões aberta ao lado do botão Jogar, com uma aba para cada tipo | (max-width: 860px) 92vw, 720px}}</figure>
+</section>
+
+<section id="contas">
+  <h2>Contas</h2>
+  <p>Você pode salvar várias contas na aba <b>Conta</b> e clicar na que quer usar.</p>
+  <h3>Conta do Static</h3>
+  <p>Só nick e senha. Ela vale em qualquer PC e leva a sua skin, os seus amigos e as suas salas. Serve para jogar sozinho, com amigos e em servidores que aceitam contas não originais.</p>
+  <h3>Conta original, pelo launcher da Mojang</h3>
+  <ol>
+    <li>Feche o launcher oficial, se estiver aberto.</li>
+    <li>Na aba <b>Conta</b>, escolha a versão e clique em <b>Instalar no launcher oficial</b>.</li>
+    <li>Abra o launcher da Mojang, entre com a sua conta e escolha a instalação do Static Client.</li>
+  </ol>
+  <p>Os mods, mundos e opções são os mesmos da instância Client. O botão <b>Tirar</b> remove só o que o Static criou.</p>
+  <p class="note">O login da Microsoft direto no Static Launcher depende de uma aprovação que ainda não saiu.</p>
+</section>
+
+<section id="versao">
+  <h2>Escolher a versão</h2>
+  <p>O botão de versão, ao lado do <b>Jogar</b>, abre a lista com busca e uma aba para cada tipo:</p>
+  <ul>
+    <li><b>Client</b>: Fabric com o Static Client, em 11 versões.</li>
+    <li><b>Fabric</b>: Fabric puro, para montar a sua lista de mods.</li>
+    <li><b>Forge</b>: Forge puro, da 1.13 em diante.</li>
+    <li><b>Vanilla</b>: o jogo sem mods, da 1.8 em diante.</li>
+  </ul>
+  <p>Um ponto verde marca o que já foi baixado. Na aba <b>Nova</b> você cria uma instância com o nome, o loader e a versão do loader que quiser. Ela também pode ser temporária: ao fechar o jogo, o launcher pergunta se ela fica.</p>
+</section>
+
+<section id="instancias">
+  <h2>Instâncias</h2>
+  <p>Uma instância é uma cópia do jogo com os próprios mods, mundos, opções e texturas. O que você faz em uma não aparece na outra.</p>
+  <figure>{{img instancias | Aba Instâncias: cada instância com tamanho, último uso e os botões Usar, Configurar, Abrir pasta e Mais | (max-width: 860px) 92vw, 720px}}</figure>
+  <ul>
+    <li><b>Configurar</b>: memória, resolução, tela cheia e opções do Java só para ela.</li>
+    <li><b>Duplicar</b>: na mesma versão, com os mods, ou em outra versão, levando mundos e opções.</li>
+    <li><b>Copiar opções</b>: teclas, sensibilidade, campo de visão e sons. As teclas são convertidas entre versões antigas e novas.</li>
+    <li><b>Reparar</b>: confere todos os arquivos do jogo e baixa de novo só os quebrados.</li>
+    <li><b>Atalho</b>: cria um ícone na área de trabalho que abre direto naquela instância.</li>
+    <li><b>Exportar</b>: em <code>.zip</code> ou <code>.mrpack</code>, para guardar ou mandar para alguém.</li>
+    <li><b>Comparar</b>: mostra os mods e as opções que mudam entre duas instâncias.</li>
+  </ul>
+</section>
+
+<section id="mods">
+  <h2>Mods</h2>
+  <ol>
+    <li>Escolha a instância. Vanilla não aceita mods.</li>
+    <li>Na aba <b>Mods</b>, procure pelo nome. A lista vem do Modrinth e só mostra o que serve para ela.</li>
+    <li>Clique em <b>Instalar</b>. As dependências obrigatórias vêm junto.</li>
+  </ol>
+  <h3>Trocar ou travar a versão de um mod</h3>
+  <p>O botão <b>Versão</b> mostra todas as que servem para a instância. A que estava vai para a pasta <code>mods-antigos</code>. Um mod travado não muda quando você clica em <b>Procurar atualizações</b>.</p>
+  <h3>Pacote de FPS</h3>
+  <p>Instala de uma vez os mods de desempenho que existem para a versão. No Fabric, são Sodium, Lithium, FerriteCore, EntityCulling, ImmediatelyFast e Krypton. No Forge, Embeddium, FerriteCore, EntityCulling, ModernFix e ImmediatelyFast. Ele não troca um mod que você já tem.</p>
+  <h3>Trazer mods de fora</h3>
+  <p>Arraste o arquivo para a janela: <code>.jar</code> entra nos mods da instância escolhida, <code>.mrpack</code> vira uma instância nova e <code>.zip</code> vira textura, shader, mundo ou instância, conforme o que tem dentro. Em <b>Instâncias</b> dá para importar os perfis do Modrinth App, com mods, mundos e configurações.</p>
+</section>
+
+<section id="texturas">
+  <h2>Texturas e shaders</h2>
+  <p>A aba <b>Texturas</b> tem uma pasta para cada versão do jogo. Busque no Modrinth ou adicione um <code>.zip</code>, e depois ative na instância. O botão <b>Shaders</b>, na mesma aba, funciona igual, com um shader ligado por vez.</p>
+  <p>Shaders precisam do Iris. No Fabric 1.16 em diante, se ele faltar, o launcher mostra o botão <b>Instalar o Iris</b>, que já traz o Sodium.</p>
+</section>
+
+<section id="mundos">
+  <h2>Mundos e backups</h2>
+  <ul>
+    <li><b>Copiar</b> um mundo para outra instância nunca apaga o que já está lá.</li>
+    <li><b>Backup</b> guarda um mundo só. Em <b>Desempenho</b> você liga o backup automático antes de cada partida e escolhe quantos guardar.</li>
+    <li><b>Baixar mundos</b> traz geradores de mundo e modpacks de aventura do Modrinth, e aceita mapas em <code>.zip</code>.</li>
+    <li><b>Prints</b> mostra as suas fotos do jogo. Dá para copiar, abrir em tela cheia e usar uma de fundo no Início.</li>
+  </ul>
+  <p>Mundos, prints e instâncias que você apaga ficam 30 dias na <b>Lixeira</b> do launcher, com o botão <b>Restaurar</b>. Depois vão para a Lixeira do Windows.</p>
+</section>
+
+<section id="servidores">
+  <h2>Servidores</h2>
+  <p>A aba <b>Servidores</b> mostra os servidores salvos no jogo, com ping, jogadores e mensagem ao vivo. <b>Entrar</b> abre o Minecraft já conectando.</p>
+  <p>Em <b>Vincular</b>, cada servidor pode abrir sempre na mesma instância, com um perfil de mods e uma textura próprios.</p>
+</section>
+
+<section id="salas">
+  <h2>Salas</h2>
+  <p>Uma sala é um modpack compartilhado. Precisa de uma conta do Static.</p>
+  <h3>Criar</h3>
+  <ol>
+    <li>Na aba <b>Salas</b>, em <b>Criar sala</b>, escolha nome, senha, tipo e versão. O tipo e a versão não mudam depois.</li>
+    <li>Procure e adicione os mods da sala.</li>
+    <li>Passe o nome e a senha para os seus amigos.</li>
+  </ol>
+  <h3>Entrar e jogar</h3>
+  <p>Use <b>Entrar numa sala</b> com o nome e a senha. Ao clicar em <b>Jogar</b>, o launcher deixa a pasta de mods igual à da sala. O que sair dela vai para <code>mods-antigos</code>.</p>
+  <h3>Permissões</h3>
+  <p>O dono marca o que cada pessoa pode fazer: <b>Ver</b>, <b>Jogar</b>, <b>Adicionar</b>, <b>Remover</b> e <b>Gerenciar</b>. Quem entra começa com Ver e Jogar. Cada sala aceita até 30 pessoas e 200 mods.</p>
+</section>
+
+<section id="amigos">
+  <h2>Amigos e convite para o mundo</h2>
+  <ol>
+    <li>Na aba <b>Amigos</b>, adicione pelo nick do Static. A pessoa precisa aceitar.</li>
+    <li>Clique em <b>Abrir o jogo e convidar</b> e entre no seu mundo.</li>
+    <li>No jogo, aperte <kbd>Esc</kbd> e clique em <b>Abrir para LAN</b>.</li>
+    <li>O convite chega ao amigo, que clica em <b>Entrar</b>. O launcher dele abre a mesma versão com os mesmos mods, já dentro do seu mundo.</li>
+  </ol>
+  <p>O endereço do mundo é criado pelo e4mc, um mod gratuito que o launcher instala para você. Não precisa abrir porta no roteador. Funciona do Minecraft 1.17 em diante, e o convite vale por 6 horas.</p>
+  <p>Só amigos aceitos veem quando você está online. Para sumir, ligue <b>Aparecer offline</b>.</p>
+</section>
+
+<section id="skins">
+  <h2>Skins</h2>
+  <p>Na aba <b>Skins</b>, envie um <code>.png</code> ou procure por nome ou nick e clique para usar. O boneco 3D mostra como fica, no modelo normal ou fino. As skins usadas ficam numa lista.</p>
+  <p>Com uma conta do Static, os outros jogadores do Static veem a sua skin em mundos abertos por LAN ou pelo convite. Em servidores de terceiros, da 1.20.2 em diante, quem decide a skin é o servidor, e a sua pode não aparecer.</p>
+</section>
+
+<section id="desempenho">
+  <h2>Desempenho</h2>
+  <figure>{{img desempenho | Aba Desempenho com o teste, a memória do jogo e os modos | (max-width: 860px) 92vw, 720px}}</figure>
+  <ul>
+    <li><b>Memória do jogo</b>: comece pelo valor de <b>Usar a recomendada</b>. Mais memória do que o jogo precisa não dá mais FPS.</li>
+    <li><b>Testar desempenho</b>: o jogo joga sozinho por cerca de um minuto e dá uma nota. Teste antes e depois de mudar os mods.</li>
+    <li><b>Modo desempenho ao jogar</b>: prioridade alta para o jogo e o Windows em Alto desempenho, só durante a partida.</li>
+    <li><b>Modo foco ao jogar</b>: o launcher vai para perto do relógio e volta sozinho quando o jogo fecha.</li>
+  </ul>
+</section>
+
+<section id="design">
+  <h2>Design</h2>
+  <figure>{{img design | Aba Design: botões do Visual da 2.0 e do Visual clássico, mascotes e temas | (max-width: 860px) 92vw, 720px}}</figure>
+  <ul>
+    <li><b>Visual da 2.0</b> e <b>Visual clássico (1.0)</b>: voltam para os visuais antigos. Desligar volta para a 3.0, e cada visual lembra o seu tema.</li>
+    <li><b>Temas</b>: 13 prontos. Em <b>Criar tema</b> você escolhe cinco cores e uma entre 67 fontes.</li>
+    <li><b>Layout</b>: 16 arrumações prontas, com menu à esquerda, à direita ou no topo. Em <b>Criar layout</b>, a prévia muda enquanto você mexe.</li>
+    <li><b>Animações</b>: escolha a de cada ação e a velocidade, ou desligue tudo.</li>
+    <li><b>Mascote</b>: Sora, Feh, Mat, Lia ou nenhuma.</li>
+  </ul>
+</section>
+
+<section id="atalhos">
+  <h2>Atalhos</h2>
+  <p>Você troca qualquer um em <b>Design</b>, na parte <b>Atalhos</b>.</p>
+  <table><tbody>
+    <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>K</kbd></th><td>Busca rápida: abas, instâncias e ações</td></tr>
+    <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>Enter</kbd></th><td>Jogar, de qualquer aba</td></tr>
+    <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>E</kbd></th><td>Escolher a versão</td></tr>
+    <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>J</kbd></th><td>Downloads</td></tr>
+    <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>1</kbd> a <kbd>0</kbd></th><td>Início, Instâncias, Mods, Texturas, Mundos, Servidores, Conta, Skins, Desempenho e Diagnóstico</td></tr>
+  </tbody></table>
+</section>
+
+<section id="problemas">
+  <h2>Deu errado?</h2>
+  <h3>O jogo fechou sozinho</h3>
+  <p>Abra a aba <b>Diagnóstico</b>. Ela explica o último erro em português, com os mods suspeitos. Se não ficar claro, use <b>Achar mod que crasha</b>, em Instâncias: ele desliga metade dos mods por vez até achar o culpado.</p>
+  <h3>O jogo não abre</h3>
+  <p>Em <b>Instâncias</b>, abra <b>Mais</b> e clique em <b>Reparar</b>. Os seus mundos e opções não mudam.</p>
+  <h3>Um mod reclama de outro</h3>
+  <p>Na aba <b>Mods</b>, use <b>Conferir compatibilidade</b>. O launcher mostra o que falta e o que briga, com o botão para instalar o que falta.</p>
+  <h3>O amigo não consegue entrar no mundo</h3>
+  <p>Veja se a versão é a 1.17 ou mais nova, se o mundo está aberto para LAN e se o convite tem menos de 6 horas. Depois mande outro convite.</p>
+  <h3>Estou sem internet</h3>
+  <p>O launcher avisa e mostra o que já dá para jogar. Tudo o que já foi baixado abre normalmente.</p>
+</section>
+
+<section id="arquivos">
+  <h2>Onde ficam os arquivos</h2>
+  <ul>
+    <li><b>Jogo, mods e mundos</b>: <code>%LOCALAPPDATA%\Static Launcher\game</code></li>
+    <li><b>Contas, temas e preferências</b>: <code>%APPDATA%\Static Launcher</code></li>
+  </ul>
+  <p>O jeito mais fácil de chegar lá é o botão <b>Pasta do jogo</b>, no Início. Atualizar ou reinstalar o launcher não mexe nessas pastas. Desinstalar também não apaga os seus dados.</p>
+</section>
+
+</div>
+</div>
+</section>

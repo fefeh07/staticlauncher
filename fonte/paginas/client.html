@@ -1,0 +1,97 @@
+<!--
+titulo: Static Client: {{total}} mods de PvP, HUD e sobrevivência para Minecraft
+descricao: Todos os {{total}} mods do Static Client, as 11 versões, o menu, o editor de HUD, os perfis e os cosméticos. Vem com o Static Launcher, de graça.
+-->
+<div class="intro geode">
+  <div class="wrap">
+    <div class="head">
+      <h1>Static Client</h1>
+      <p class="lead">O mod que vem com o Static Launcher: {{total}} mods de PvP, HUD e sobrevivência num menu só. Não tem trapaça e é grátis. Escolha uma versão do tipo Client e clique em Jogar.</p>
+    </div>
+    <figure class="gap-m">{{img jogo-menu | Menu inicial do Static Client dentro do jogo: Mods, Editar HUD, Cosméticos e Configurações, com a mascote Sora | (max-width: 1180px) 92vw, 1180px | agora}}</figure>
+  </div>
+</div>
+
+<section class="layer geode">
+  {{minerio geodo2 | 9}}
+  <div class="wrap">
+    <div class="split wide-r">
+      <h2 class="sticky">Como usar no jogo</h2>
+      <ol class="steps">
+        <li><div><h3>Abra o menu com o Shift direito</h3><p>O jogo continua atrás, desfocado. <kbd>Esc</kbd> volta uma tela.</p></div></li>
+        <li><div><h3>Ligue os mods que quiser</h3><p>Clique no mod para ligar. A engrenagem, ou o botão direito, abre as opções: cor, fundo, tamanho e o que mais ele tiver, com prévia ao vivo.</p></div></li>
+        <li><div><h3>Arrume a tela em Editar HUD</h3><p>Arraste cada item para o lugar e puxe as bordas para mudar o tamanho. O ímã encaixa um no outro. <kbd>Ctrl</kbd> <kbd>Z</kbd> desfaz.</p></div></li>
+        <li><div><h3>Salve um perfil</h3><p>Um para cada servidor, por exemplo. Dá para exportar como código e mandar para um amigo importar.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="layer deep">
+  {{borda lista}}{{minerio lista | 9}}
+  <div class="wrap">
+    <h2>Os {{total}} mods</h2>
+    <div class="filter">
+      <div class="search"><label for="busca-mods">Procurar</label><input id="busca-mods" type="search" placeholder="Ex.: ping, coordenadas, mira" autocomplete="off"></div>
+      <fieldset class="pick"><legend>Tipo</legend><div>
+        <label><input type="radio" name="cat" value="todos" checked>Todos</label>
+        <label><input type="radio" name="cat" value="hud">HUD</label>
+        <label><input type="radio" name="cat" value="mecanica">Mecânicas</label>
+        <label><input type="radio" name="cat" value="visual">Visual</label>
+      </div></fieldset>
+    </div>
+    <p class="count" role="status">{{total}} mods</p>
+    {{mods}}
+  </div>
+</section>
+
+<section class="layer geode">
+  {{borda cosmeticos}}{{minerio cosmeticos | 7}}
+  <div class="wrap">
+    <div class="split mid">
+      <div>
+        <h2>Cosméticos de graça</h2>
+        <p class="lead gap-s">Sete capas desenhadas pelo próprio client, com as cores que você escolher, asas, auréola, cartola e coroa.</p>
+        <ul class="plain gap-m">
+          <li>Quem também usa o Static Client <b>vê a sua capa, as asas e a auréola</b>. O chapéu só você vê.</li>
+          <li>Dá para desligar os dois lados: <b>não mostrar os seus</b> e <b>não ver os dos outros</b>.</li>
+          <li>A 1.7.10 não tem cosméticos.</li>
+        </ul>
+      </div>
+      <figure>{{img jogo-cosmeticos | Jogador visto de costas com capa listrada, asas, auréola e cartola | (max-width: 860px) 92vw, 560px}}</figure>
+    </div>
+    <div class="split mid gap flip">
+      <figure>{{img jogo-bloco | Bloco na Mira no alto da tela: Pedra, do Minecraft, falta 0,20 s para quebrar | (max-width: 860px) 92vw, 560px}}</figure>
+      <div>
+        <h2>Ajuda também fora do PvP</h2>
+        <p class="lead gap-s">O Bloco na Mira diz o nome, de que mod é e quanto falta para quebrar com o item da sua mão. O Aviso de Durabilidade fala antes de a picareta sumir, e o Local da Morte mostra o caminho de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer stone">
+  {{borda versoes}}{{minerio versoes | 6}}
+  <div class="wrap">
+    <div class="split wide-r">
+      <h2 class="sticky">Versões e atalhos</h2>
+      <div>
+        <h3>11 versões do Minecraft</h3>
+        <div class="gap-s">{{versoes}}</div>
+        <p class="note gap-s">Todas em Fabric (Legacy Fabric da 1.12.2 para trás). O launcher instala o loader, o Java e a Fabric API quando precisa. Funciona junto com o Sodium nas versões novas e com o OptiFine na 1.8.9, pelo OptiFabric.</p>
+        <h3 class="gap-m">Atalhos</h3>
+        <div class="scroll-x gap-s" tabindex="0" role="region" aria-label="Atalhos do client">
+          <table><tbody>
+            <tr><th scope="row"><kbd>Shift direito</kbd></th><td>Abrir e fechar o menu</td></tr>
+            <tr><th scope="row"><kbd>C</kbd></th><td>Zoom enquanto segura; a rodinha do mouse ajusta</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>F</kbd></th><td>Buscar um mod no menu</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd> <kbd>Z</kbd></th><td>Desfazer a última mudança</td></tr>
+            <tr><th scope="row">Setas</th><td>Mover 1 pixel o item escolhido no editor</td></tr>
+          </tbody></table>
+        </div>
+        <p class="note gap-s">Você troca as teclas em Configurações e pode dar uma tecla para cada mod.</p>
+        <p class="gap-m">{{baixar-fora}}</p>
+      </div>
+    </div>
+  </div>
+</section>

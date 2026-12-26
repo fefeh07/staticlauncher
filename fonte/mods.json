@@ -1,0 +1,356 @@
+[
+ {
+  "id": "fps",
+  "nome": "FPS",
+  "desc": "Mostra os quadros por segundo.",
+  "cat": "hud"
+ },
+ {
+  "id": "framegraph",
+  "nome": "Gráfico de quadros",
+  "desc": "Tempo de cada quadro, FPS médio e 1% low ao vivo.",
+  "cat": "hud"
+ },
+ {
+  "id": "cps",
+  "nome": "CPS",
+  "desc": "Mostra seus cliques por segundo.",
+  "cat": "hud"
+ },
+ {
+  "id": "keystrokes",
+  "nome": "Keystrokes",
+  "desc": "Mostra as teclas de movimento e os cliques.",
+  "cat": "hud"
+ },
+ {
+  "id": "armor",
+  "nome": "Status da Armadura",
+  "desc": "Mostra a armadura equipada e a durabilidade.",
+  "cat": "hud"
+ },
+ {
+  "id": "potions",
+  "nome": "Efeitos de Poção",
+  "desc": "Mostra os efeitos ativos e o tempo restante.",
+  "cat": "hud"
+ },
+ {
+  "id": "coordinates",
+  "nome": "Coordenadas",
+  "desc": "Mostra sua posição, direção e bioma.",
+  "cat": "hud"
+ },
+ {
+  "id": "compass",
+  "nome": "Bússola",
+  "desc": "Faixa de direção no topo da tela, como uma bússola.",
+  "cat": "hud"
+ },
+ {
+  "id": "ping",
+  "nome": "Ping",
+  "desc": "Mostra a latência com o servidor.",
+  "cat": "hud"
+ },
+ {
+  "id": "clock",
+  "nome": "Relógio",
+  "desc": "Mostra a hora do seu computador.",
+  "cat": "hud"
+ },
+ {
+  "id": "reach",
+  "nome": "Alcance",
+  "desc": "Mostra a distância do seu último golpe.",
+  "cat": "hud"
+ },
+ {
+  "id": "combo",
+  "nome": "Combo",
+  "desc": "Conta seus golpes seguidos sem levar dano.",
+  "cat": "hud"
+ },
+ {
+  "id": "speed",
+  "nome": "Velocidade",
+  "desc": "Mostra sua velocidade em blocos por segundo.",
+  "cat": "hud"
+ },
+ {
+  "id": "items",
+  "nome": "Contador de Itens",
+  "desc": "Conta flechas, maçãs douradas, pérolas e poções.",
+  "cat": "hud"
+ },
+ {
+  "id": "memory",
+  "nome": "Memória",
+  "desc": "Mostra quanta memória (RAM) o jogo está usando.",
+  "cat": "hud"
+ },
+ {
+  "id": "server",
+  "nome": "Servidor",
+  "desc": "Mostra o endereço do servidor em que você está.",
+  "cat": "hud"
+ },
+ {
+  "id": "togglesprint",
+  "nome": "Corrida Alternada",
+  "desc": "Aperte a tecla de correr uma vez para ficar correndo.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "zoom",
+  "nome": "Zoom",
+  "desc": "Aproxima a visão enquanto você segura C.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "chattime",
+  "nome": "Hora no Chat",
+  "desc": "Mostra a hora em que cada mensagem do chat chegou.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "crosshair",
+  "nome": "Mira",
+  "desc": "Troca a mira do jogo por uma mira personalizada.",
+  "cat": "visual"
+ },
+ {
+  "id": "blockoutline",
+  "nome": "Contorno de Bloco",
+  "desc": "Muda a cor e a espessura do contorno do bloco mirado.",
+  "cat": "visual"
+ },
+ {
+  "id": "fullbright",
+  "nome": "Brilho Máximo",
+  "desc": "Ilumina tudo, até cavernas e a noite.",
+  "cat": "visual"
+ },
+ {
+  "id": "time",
+  "nome": "Horário",
+  "desc": "Escolha a hora do céu só para você: dia, tarde, pôr do sol, noite...",
+  "cat": "visual"
+ },
+ {
+  "id": "weather",
+  "nome": "Clima Limpo",
+  "desc": "Remove chuva e tempestade só para você.",
+  "cat": "visual"
+ },
+ {
+  "id": "scoreboard",
+  "nome": "Scoreboard",
+  "desc": "Mova, redimensione e esconda os números vermelhos do scoreboard.",
+  "cat": "hud"
+ },
+ {
+  "id": "hitstaken",
+  "nome": "Golpes Recebidos",
+  "desc": "Conta quantos golpes você levou nesta vida.",
+  "cat": "hud"
+ },
+ {
+  "id": "performance",
+  "nome": "Desempenho",
+  "desc": "Não desenha entidades distantes para ganhar FPS.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "chat",
+  "nome": "Chat Melhorado",
+  "desc": "Empilha repetidas (x3), copia com o botão direito e filtra palavras.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "animations",
+  "nome": "Animações 1.7",
+  "desc": "Golpe visível ao defender com a espada, comer e usar o arco, como na 1.7.",
+  "cat": "visual"
+ },
+ {
+  "id": "hitboxes",
+  "nome": "Hitboxes",
+  "desc": "Mostra a caixa de acerto das entidades com a cor que você quiser.",
+  "cat": "visual"
+ },
+ {
+  "id": "nametags",
+  "nome": "Nametags",
+  "desc": "Mostra vida, ping e distância acima do nome dos jogadores.",
+  "cat": "visual"
+ },
+ {
+  "id": "tab",
+  "nome": "Tab Melhorado",
+  "desc": "Ping em número com cores e cabeças dos jogadores na lista do Tab.",
+  "cat": "visual"
+ },
+ {
+  "id": "hitcolor",
+  "nome": "Cor do Golpe",
+  "desc": "Escolha a cor em que o inimigo pisca ao levar dano.",
+  "cat": "visual"
+ },
+ {
+  "id": "hitmarker",
+  "nome": "Indicador de Acerto",
+  "desc": "Mostra um X na mira quando o seu golpe acerta.",
+  "cat": "visual"
+ },
+ {
+  "id": "target",
+  "nome": "Alvo",
+  "desc": "Mostra a vida e a distância de quem você acertou por último.",
+  "cat": "hud"
+ },
+ {
+  "id": "session",
+  "nome": "Tempo de Sessão",
+  "desc": "Mostra há quanto tempo você está jogando.",
+  "cat": "hud"
+ },
+ {
+  "id": "bow",
+  "nome": "Força do Arco",
+  "desc": "Mostra quanto o arco está puxado enquanto você mira.",
+  "cat": "hud"
+ },
+ {
+  "id": "hurtcam",
+  "nome": "Tremor ao Levar Dano",
+  "desc": "Diminui ou tira o tremor da tela quando você leva dano.",
+  "cat": "visual"
+ },
+ {
+  "id": "lowfire",
+  "nome": "Fogo Baixo",
+  "desc": "Abaixa o fogo na tela quando você está pegando fogo.",
+  "cat": "visual"
+ },
+ {
+  "id": "saturation",
+  "nome": "Fome e Saturação",
+  "desc": "Mostra a fome e a saturação escondida do jogador.",
+  "cat": "hud"
+ },
+ {
+  "id": "light",
+  "nome": "Nível de Luz",
+  "desc": "Mostra a luz no lugar onde você está.",
+  "cat": "hud"
+ },
+ {
+  "id": "pack",
+  "nome": "Pacote de Texturas",
+  "desc": "Mostra o pacote de texturas que você está usando.",
+  "cat": "hud"
+ },
+ {
+  "id": "worldtime",
+  "nome": "Hora do Mundo",
+  "desc": "Mostra o horário e o dia dentro do jogo.",
+  "cat": "hud"
+ },
+ {
+  "id": "macros",
+  "nome": "Atalhos de Comando",
+  "desc": "Envia um comando ou mensagem com uma tecla.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "autogg",
+  "nome": "Auto GG",
+  "desc": "Manda \"gg\" no chat quando a partida acaba.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "inventory",
+  "nome": "Inventário Fixo",
+  "desc": "O inventário não pula para o lado quando você tem efeitos de poção.",
+  "cat": "mecanica"
+ },
+ {
+  "id": "cleanview",
+  "nome": "Visão Limpa",
+  "desc": "Esconde as partículas das suas poções e a abóbora na tela.",
+  "cat": "visual"
+ },
+ {
+  "id": "hitparticles",
+  "nome": "Partículas de Golpe",
+  "desc": "Mais partículas quando você acerta um golpe.",
+  "cat": "visual"
+ },
+ {
+  "id": "titles",
+  "nome": "Títulos",
+  "desc": "Diminui ou esconde os títulos no meio da tela.",
+  "cat": "visual"
+ },
+ {
+  "id": "bossbar",
+  "nome": "Barra do Chefe",
+  "desc": "Esconde a barra do topo da tela ou o texto dela.",
+  "cat": "visual"
+ },
+ {
+  "id": "mascot",
+  "nome": "Mascote",
+  "desc": "A mascote fica no canto da tela e fala com você de tempos em tempos.",
+  "cat": "hud"
+ },
+ {
+  "id": "blockinfo",
+  "nome": "Bloco na Mira",
+  "desc": "Mostra o bloco à sua frente: imagem, nome, de que mod é e quanto demora para quebrar.",
+  "cat": "hud"
+ },
+ {
+  "id": "death",
+  "nome": "Local da Morte",
+  "desc": "Mostra onde você morreu, a distância e a direção para voltar.",
+  "cat": "hud"
+ },
+ {
+  "id": "toolwarn",
+  "nome": "Aviso de Durabilidade",
+  "desc": "Avisa quando o item da sua mão está quase quebrando.",
+  "cat": "hud"
+ },
+ {
+  "id": "slots",
+  "nome": "Espaço no Inventário",
+  "desc": "Mostra quantos espaços livres você ainda tem.",
+  "cat": "hud"
+ },
+ {
+  "id": "chunk",
+  "nome": "Chunk",
+  "desc": "Mostra o chunk em que você está e o seu lugar dentro dele.",
+  "cat": "hud"
+ },
+ {
+  "id": "nether",
+  "nome": "Coordenadas do Nether",
+  "desc": "Mostra onde fazer o portal do outro lado para ligar com o daqui.",
+  "cat": "hud"
+ },
+ {
+  "id": "xp",
+  "nome": "Experiência",
+  "desc": "Mostra o seu nível e quanta experiência falta para o próximo.",
+  "cat": "hud"
+ },
+ {
+  "id": "sleep",
+  "nome": "Hora de Dormir",
+  "desc": "Mostra quanto falta para dar para dormir na cama.",
+  "cat": "hud"
+ }
+]

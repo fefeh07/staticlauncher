@@ -1,0 +1,278 @@
+<!--
+titulo: Static Launcher: qualquer Minecraft com um clique
+descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o Java e os mods, confere tudo e abre. Com salas de mods, convites, skins e o Static Client.
+-->
+<section class="sky {{bioma SMP dos amigos}}" id="topo">
+  <button class="sun" type="button" aria-label="Trocar dia e noite"></button>
+  <i class="cloud a"></i><i class="cloud b"></i>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Qualquer Minecraft, com um clique</h1>
+      <p class="lead">O Static Launcher baixa o jogo, o loader, o Java e os mods da versão que você escolher, confere cada arquivo e abre. É grátis, para Windows 10 e 11.</p>
+      <p class="cta">{{botao-baixar}} <a href="guia.html">Ler o guia</a></p>
+      <div class="seed">
+        <label for="nome">Dê um nome para uma instância</label>
+        <input id="nome" type="text" value="SMP dos amigos" maxlength="40" autocomplete="off" spellcheck="false">
+        <p>Cada instância do launcher tem a paisagem do nome dela, como a seed de um mundo. Mude o nome e veja a sua.</p>
+      </div>
+    </div>
+    <div class="stand">
+      {{img m-sora-comemorando | | 158px | agora}}
+      {{img inicio | Tela inicial do Static Launcher 3.0: menu à esquerda, paisagem da instância 1.8.9, instâncias recentes e o botão Jogar | (max-width: 1080px) 92vw, 720px | agora}}
+    </div>
+  </div>
+  <div class="land">{{cenario SMP dos amigos}}</div>
+</section>
+
+<nav class="alt" aria-label="Partes da página">
+  <a href="#topo"><span>Início</span>96</a>
+  <a href="#recursos"><span>O botão Jogar</span>62</a>
+  <a href="#mods"><span>Mods e mundos</span>40</a>
+  <a href="#amigos"><span>Amigos</span>24</a>
+  <a href="#client"><span>Static Client</span>8</a>
+  <a href="#design"><span>Do seu jeito</span>-8</a>
+  <a href="#desempenho"><span>Desempenho</span>-24</a>
+  <a href="#dados"><span>Seus dados</span>-40</a>
+  <a href="#perguntas"><span>Perguntas</span>-52</a>
+  <a href="#baixar"><span>Baixar</span>-64</a>
+</nav>
+
+<section class="layer soil" id="recursos">
+  {{minerio terra | 6}}
+  <div class="wrap">
+    <div class="split wide-r">
+      <div class="sticky">
+        <h2>O que acontece quando você clica em Jogar</h2>
+        <p class="lead gap-s">Você escolhe a versão. O resto é trabalho do launcher, sempre nesta ordem.</p>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Baixa o jogo direto da Mojang</h3><p>Bibliotecas, texturas e sons são baixados uma vez e servem para todas as instâncias. Se a internet cair, continua de onde parou.</p></div></li>
+        <li><div><h3>Confere cada arquivo</h3><p>Compara com o código de verificação publicado pela fonte oficial. Arquivo quebrado ou trocado não entra.</p></div></li>
+        <li><div><h3>Separa o Java certo</h3><p>Cada versão do Minecraft pede um Java. Se o seu PC não tem, o launcher baixa o Temurin e guarda só para ele, sem mexer no Windows.</p></div></li>
+        <li><div><h3>Monta os mods</h3><p>Instala o Fabric, o Forge ou o Static Client, com o que cada um precisa. Numa sala, a pasta de mods fica igual à dos seus amigos.</p></div></li>
+        <li><div><h3>Abre e sai da frente</h3><p>Quando a janela do jogo aparece, o launcher fecha ou vai para perto do relógio, e a memória fica para a partida.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="gap">
+      <h2>Quatro jeitos de jogar cada versão</h2>
+      <p class="lead gap-s">Cada versão com cada tipo é uma instância separada, com os próprios mods, mundos, opções e texturas. Nada se mistura.</p>
+      <div class="scroll-x gap-m" tabindex="0" role="region" aria-label="Tipos de instância">
+        <table>
+          <thead><tr><th scope="col">Tipo</th><th scope="col">O que vem junto</th><th scope="col">Versões do jogo</th><th scope="col">Bom para</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Client</th><td>Fabric e o Static Client, com {{total}} mods e menu próprio</td><td>11 versões, da 1.7.10 à 26.3</td><td>PvP e quem quer tudo pronto</td></tr>
+            <tr><th scope="row">Fabric</th><td>Fabric e a Fabric API (Legacy Fabric nas antigas)</td><td>Da 1.8 em diante, onde há Fabric estável</td><td>Montar a sua lista de mods</td></tr>
+            <tr><th scope="row">Forge</th><td>Forge, pelo instalador oficial</td><td>Da 1.13 em diante</td><td>Modpacks grandes</td></tr>
+            <tr><th scope="row">Vanilla</th><td>Só o jogo</td><td>Todas, da 1.8 em diante</td><td>Jogar sem mods</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer stone" id="mods">
+  {{borda pedra}}{{minerio pedra | 8}}
+  <div class="wrap">
+    <div class="split wide-r mid">
+      <div>
+        <h2>Mods sem caçar arquivo</h2>
+        <p class="lead gap-s">A busca do Modrinth fica dentro do launcher e só mostra o que serve para a sua versão e o seu loader. Você clica em Instalar e as dependências vêm junto.</p>
+      </div>
+      <figure>{{img mods | Aba Mods: busca no Modrinth e os mods instalados, com botões de versão e de remover | (max-width: 860px) 92vw, 660px}}</figure>
+    </div>
+    <dl class="facts gap">
+      <div><dt>Pacote de FPS</dt><dd>Um botão instala os mods de desempenho que existem para a sua versão, como Sodium e Lithium.</dd></div>
+      <div><dt>A versão que você quiser</dt><dd>Troque a versão de um mod por outra da lista ou trave a que funciona. A anterior fica guardada.</dd></div>
+      <div><dt>Achar o mod que derruba o jogo</dt><dd>O launcher desliga metade dos mods por vez até sobrar o culpado. No fim, os outros voltam.</dd></div>
+      <div><dt>Perfis de mods</dt><dd>Guarde conjuntos diferentes, como PvP e construção, e troque com um clique.</dd></div>
+      <div><dt>Modpacks prontos</dt><dd>Importe um <code>.mrpack</code>, um perfil do Modrinth App ou uma instância em <code>.zip</code>. Também exporta.</dd></div>
+      <div><dt>Texturas, shaders e mundos</dt><dd>Busque no mesmo lugar, separados por versão. Dá para arrastar o arquivo para a janela e pronto.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="layer deep" id="amigos">
+  {{borda amigos}}{{minerio amigos | 6}}
+  <div class="wrap">
+    <div class="head">
+      <h2>Jogue junto sem passar arquivo nem abrir porta</h2>
+      <p class="lead">São dois recursos que se completam: a sala deixa todo mundo com os mesmos mods, e o convite coloca o amigo dentro do seu mundo.</p>
+    </div>
+    <div class="split gap wide-l mid">
+      <figure>{{img salas | Aba Salas: uma sala com a lista de mods, os membros e o que cada um pode fazer | (max-width: 860px) 92vw, 660px}}</figure>
+      <div>
+        <h3>Salas</h3>
+        <ul class="plain gap-s">
+          <li>Crie uma sala com <b>nome e senha</b>. Quem entra recebe a mesma lista de mods.</li>
+          <li>Você decide o que cada pessoa pode fazer: <b>ver, jogar, adicionar, remover e gerenciar</b>.</li>
+          <li>Ao clicar em Jogar, a pasta de mods fica igual à da sala. O que sai vai para <b>mods-antigos</b>.</li>
+          <li>Até <b>30 pessoas e 200 mods</b> por sala. Os arquivos vêm do Modrinth.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split gap wide-r mid flip">
+      <div>
+        <h3>Amigos e convite para o mundo</h3>
+        <ul class="plain gap-s">
+          <li>Adicione pelo <b>nick do Static</b> e veja quem está online e em que versão está jogando.</li>
+          <li>Abra o seu mundo para LAN e o <b>convite sai sozinho</b>, pelo mod gratuito <a href="https://modrinth.com/mod/e4mc" rel="noopener">e4mc</a>.</li>
+          <li>O amigo clica em <b>Entrar</b>, e o launcher abre o jogo na mesma versão e com os mesmos mods.</li>
+          <li>Funciona do Minecraft <b>1.17 em diante</b>. Só amigos aceitos veem você, e dá para aparecer offline.</li>
+        </ul>
+      </div>
+      <figure>{{img amigos | Aba Amigos: adicionar pelo nick, lista de amigos e o botão Abrir o jogo e convidar | (max-width: 860px) 92vw, 660px}}</figure>
+    </div>
+  </div>
+</section>
+
+<section class="layer geode" id="client">
+  {{borda geodo}}{{minerio geodo | 9}}
+  <div class="wrap">
+    <div class="head">
+      <h2>Static Client: {{total}} mods num menu só</h2>
+      <p class="lead">É o mod que vem com o launcher. Aperte <kbd>Shift direito</kbd> no jogo e o menu abre: ligue o que quiser, arraste cada item da tela para o lugar e salve um perfil para cada servidor.</p>
+    </div>
+    <figure class="gap-m">{{img jogo-mods | Menu do Static Client dentro do Minecraft 1.21.1, com a lista de {{total}} mods e os perfis | (max-width: 1180px) 92vw, 1180px}}</figure>
+    <div class="split gap">
+      <dl class="facts two">
+        <div><dt>PvP</dt><dd>CPS, Keystrokes, alcance, combo, alvo, mira própria e as animações da 1.7.</dd></div>
+        <div><dt>Sobrevivência</dt><dd>Bloco na mira, local da morte, coordenadas do Nether, luz e aviso de durabilidade.</dd></div>
+        <div><dt>Gráfico de quadros</dt><dd>FPS médio e 1% low ao vivo, para ver as travadinhas que a média esconde.</dd></div>
+        <div><dt>Cosméticos grátis</dt><dd>Capas, asas, auréola e chapéu. Quem também usa o Static Client vê a capa, as asas e a auréola.</dd></div>
+      </dl>
+      <div>
+        <h3>Funciona em 11 versões</h3>
+        <div class="gap-s">{{versoes}}</div>
+        <p class="gap-m"><a class="more" href="client.html">Ver os {{total}} mods e como usar</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer stone" id="design">
+  {{borda design}}{{minerio design | 7}}
+  <div class="wrap">
+    <div class="head">
+      <h2>Deixe com a sua cara</h2>
+      <p class="lead">São 13 temas e 16 layouts prontos, e dá para criar os seus com cores, fontes e animações. Experimente alguns aqui.</p>
+    </div>
+    <div class="split wide-l gap-m">
+      <div class="mini" data-tema="esmeralda" data-layout="padrao" role="img" aria-label="Launcher em miniatura, com o tema e o layout escolhidos ao lado">
+        <div class="mini-nav"><span class="logo"><svg viewBox="0 0 128 128"><path d="M64.0 10.0 L110.8 37.0 L110.8 91.0 L64.0 118.0 L17.2 91.0 L17.2 37.0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><path d="M64 16 95 64 64 112 33 64Z" fill="currentColor"/><path d="M64 16 64 64 33 64Z" fill="#FFFFFF" fill-opacity=".5"/><path d="M64 64 95 64 64 112Z" fill="#000000" fill-opacity=".38"/><path d="M64 46 67.6 60.4 82 64 67.6 67.6 64 82 60.4 67.6 46 64 60.4 60.4Z" fill="#FFFFFF"/></svg>Static</span><span class="on">Início</span><span>Instâncias</span><span>Mods</span><span>Mundos</span><span>Salas</span><span>Design</span></div>
+        <div class="mini-page">
+          <div class="mini-scene"><b>Minecraft 1.8.9</b>{{cenario 1.8.9}}</div>
+          <div class="mini-rows"><b>Recentes</b><span>1.21.1 • Client <i>Jogar</i></span><span>1.8.9 • Client <i>Jogar</i></span><span>1.20.1 • Fabric <i>Jogar</i></span></div>
+        </div>
+        <div class="mini-dock"><span><b>1.8.9</b> <em>Client</em></span><strong>Jogar</strong></div>
+      </div>
+      <div>
+        <fieldset class="pick"><legend>Tema</legend><div>
+          {{temas}}
+        </div></fieldset>
+        <fieldset class="pick"><legend>Layout</legend><div>
+          <label><input type="radio" name="layout" value="padrao" checked>Padrão</label>
+          <label><input type="radio" name="layout" value="espelho">Espelho</label>
+          <label><input type="radio" name="layout" value="topo">Abas no topo</label>
+          <label><input type="radio" name="layout" value="console">Console</label>
+        </div></fieldset>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h2>Quatro mascotes, quatro gênios</h2>
+      <p class="lead gap-s">Elas dão bom dia, comemoram quando o jogo abre e reclamam se for o caso. Escolha uma ou esconda todas. Clique para ouvir o que cada uma tem a dizer.</p>
+      <div class="mascots gap-m">
+        <button type="button" data-src="img/m-sora-comemorando.webp" data-fala="Tarde perfeita pra ganhar umas partidas!">{{img m-sora-grama | | 170px}}<strong>Sora</strong><q>Acordei cheia de energia! Bora jogar?!</q></button>
+        <button type="button" data-src="img/m-feh-timida.webp" data-fala="...que bom que você veio.">{{img m-feh-gatinho | | 170px}}<strong>Feh</strong><q>...quer jogar um pouquinho?</q></button>
+        <button type="button" data-src="img/m-mat-apontando.webp" data-fala="Bom horário para treinar a mira. Já deixei tudo pronto.">{{img m-mat-gatinho | | 170px}}<strong>Mat</strong><q>Dica: uma pausa a cada hora ajuda a jogar melhor.</q></button>
+        <button type="button" data-src="img/m-lia-brava.webp" data-fala="Vai logo, abre esse jogo.">{{img m-lia-bebida | | 170px}}<strong>Lia</strong><q>Achei que não ia aparecer hoje.</q></button>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h2>Prefere o visual antigo?</h2>
+      <p class="lead gap-s">Na aba Design, um botão volta para a 2.0 e outro para a 1.0. As funções são as mesmas nos três.</p>
+      <div class="looks gap-m">
+        <figure>{{img inicio | Visual 3.0, em grafite e esmeralda | (max-width: 860px) 92vw, 380px}}<figcaption>3.0, o atual</figcaption></figure>
+        <figure>{{img visual-2 | Visual 2.0, em azul escuro | (max-width: 860px) 92vw, 380px}}<figcaption>2.0</figcaption></figure>
+        <figure>{{img visual-1 | Visual clássico 1.0, em preto e verde-limão | (max-width: 860px) 92vw, 380px}}<figcaption>1.0, o clássico</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer deep" id="desempenho">
+  {{borda desempenho}}{{minerio desempenho | 7}}
+  <div class="wrap">
+    <div class="split wide-l mid">
+      <figure>{{img desempenho | Aba Desempenho: Testar desempenho, memória do jogo, modo foco e modo desempenho | (max-width: 860px) 92vw, 660px}}</figure>
+      <div>
+        <h2>O PC trabalha para o jogo</h2>
+        <p class="lead gap-s">Durante a partida o launcher fica fechado ou parado perto do relógio. No modo desempenho, o jogo ganha prioridade no Windows, e tudo volta ao normal quando você sai.</p>
+      </div>
+    </div>
+    <dl class="facts gap">
+      <div><dt>Testar desempenho</dt><dd>O jogo joga sozinho por cerca de um minuto, num mundo de teste, e dá uma nota para a instância. Os seus mundos não são abertos.</dd></div>
+      <div><dt>Memória na medida</dt><dd>O launcher sugere quanto dar ao jogo pela RAM do PC e pela versão, e avisa quando sobra pouco para o Windows.</dd></div>
+      <div><dt>Menos travadinhas</dt><dd>Nos nossos testes com mods, o 1% low da 1.8.9 foi de 100 para 176 FPS, e o da 1.21.1, de 117 para 190. O número muda em cada PC.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="layer deep" id="dados">
+  <div class="wrap">
+    <div class="head">
+      <h2>O que fica com você e o que vai para a internet</h2>
+      <p class="lead">Nada é apagado de vez: o que você remove passa 30 dias na lixeira do launcher. E os seus arquivos continuam no seu PC.</p>
+    </div>
+    <div class="split gap-m">
+      <div>
+        <h3>Só no seu PC</h3>
+        <ul class="plain gap-s">
+          <li><b>Mundos, mods, opções e prints</b>, com backup automático dos mundos antes de jogar, se você quiser.</li>
+          <li><b>Tempo de jogo e conquistas</b>, contados no próprio launcher.</li>
+          <li><b>Contas salvas</b>, protegidas pela criptografia do Windows.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>No serviço do Static, se você criar uma conta</h3>
+        <ul class="plain gap-s">
+          <li><b>Nick, skin e cosméticos</b>, para os outros jogadores verem.</li>
+          <li><b>A senha</b>, guardada de um jeito que não dá para ler de volta.</li>
+          <li><b>Amigos, convites e salas</b>: quem é seu amigo, se está online e a lista de mods de cada sala. Convites somem em 6 horas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer stone" id="perguntas">
+  {{borda perguntas}}{{minerio perguntas | 6}}
+  <div class="wrap">
+    <div class="split wide-r">
+      <h2 class="sticky">Perguntas</h2>
+      <div class="faq">
+        <details open><summary>É grátis mesmo?</summary><p>É. O launcher, o Static Client, os cosméticos e as salas são grátis para uso pessoal. O código é fechado.</p></details>
+        <details><summary>Preciso ter comprado o Minecraft?</summary><p>O Minecraft é um jogo pago, da Mojang. Para entrar em servidores que conferem a conta, você precisa da conta original.</p><p>Com a conta do Static, só com nick e senha, dá para jogar sozinho, com amigos e em servidores que aceitam contas não originais.</p></details>
+        <details><summary>Como jogo com a minha conta original?</summary><p>Na aba Conta, clique em Instalar no launcher oficial. O Static Client aparece no launcher da Mojang, e você entra por lá com a sua conta, com os mesmos mods e mundos.</p><p>O login da Microsoft dentro do Static Launcher está pronto, mas depende de uma aprovação que ainda não saiu.</p></details>
+        <details><summary>O Windows disse que protegeu o computador. É vírus?</summary><p>Esse aviso aparece porque o instalador ainda não tem assinatura digital, que é paga. Clique em Mais informações e depois em Executar assim mesmo. Só faça isso com o arquivo baixado por este site.</p></details>
+        <details><summary>O Static Client pode dar banimento?</summary><p>Ele não tem trapaça. Mesmo assim, cada servidor tem as próprias regras, e alguns proíbem coisas como hitboxes visíveis ou brilho máximo. Leia as regras do servidor e desligue o que ele não aceita.</p></details>
+        <details><summary>Já uso outro launcher. Perco alguma coisa?</summary><p>Não. O Static usa uma pasta só dele e não mexe na sua <code>.minecraft</code>, a não ser que você peça para instalar o client no launcher oficial. Dá para trazer perfis do Modrinth App, modpacks e mundos.</p></details>
+        <details><summary>Funciona no Mac ou no Linux?</summary><p>Não. Por enquanto, só no Windows 10 e 11, 64 bits.</p></details>
+        <details><summary>Tem em outros idiomas?</summary><p>O launcher tem 8: português, inglês, espanhol, francês, alemão, russo, japonês e chinês. Este site, por enquanto, só em português.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="layer bed" id="baixar">
+  {{borda rocha}}{{minerio rocha | 5}}
+  <div class="wrap get">
+    {{img m-sora-feliz | | 190px}}
+    <h2>Escolha a versão e jogue</h2>
+    {{estado-download}}
+    <p class="gap-m"><a class="more" href="guia.html#instalar">Como instalar, passo a passo</a></p>
+  </div>
+</section>
