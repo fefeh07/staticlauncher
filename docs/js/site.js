@@ -224,7 +224,7 @@
     const olho = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); poe(e.target); }), { rootMargin: '60px' });
     auras.forEach((el) => olho.observe(el));
     new MutationObserver(() => auras.forEach(poe)).observe(root, { attributes: true, attributeFilter: ['class'] });
-    const palco = $('.provador .aura'), escolhe = (r) => { if (palco.dataset.aura === r.value) return; palco.dataset.aura = r.value; palco.src = 'img/cos/a/' + r.value + '.webp'; palco.alt = 'Jogador usando a aura ' + r.parentNode.textContent.trim(); poe(palco); };
+    const palco = $('.provador .aura'), escolhe = (r) => { if (palco.dataset.aura === r.value) return; palco.dataset.aura = r.value; palco.src = 'img/cos/a/' + r.value + '.webp'; palco.alt = 'Jogador usando ' + r.parentNode.textContent.trim(); poe(palco); };
     $$('input[name=aura]').forEach((r) => { if (r.checked) escolhe(r); r.addEventListener('change', () => escolhe(r)); });
   }
 

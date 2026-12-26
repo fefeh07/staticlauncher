@@ -195,9 +195,10 @@ const blocks = {
   'legal-servico': () => (LEGAL ? '<p class="gap-s"><a class="more" href="legal.html#servico">Tudo o que o serviço guarda</a></p>' : ''),
   /** Aura grande que se mexe: a imagem parada vem no HTML e o site.js troca pela animada quando ela está na tela. */
   aura: (id, alt, now) => '<img class="aura" src="img/cos/a/' + id + '.webp" data-aura="' + id + '" width="420" height="420" alt="' + esc(alt) + '"' + (now ? '' : ' loading="lazy"') + ' decoding="async">',
-  vitrine: () => ['espiral-fogo', 'dragao-espiritual', 'carpas', 'galaxia', 'melodia', 'petalas', 'tempestade', 'aurora', 'portal', 'runas'].map((id, i) => {
+  vitrine: (quais) => (quais === 'trajes' ? ['guerreiro-lunar', 'cavaleiro-solar', 'samurai-carmesim', 'armadura-dragao', 'mago-arcano', 'androide-neon']
+    : ['supernova', 'lua-cheia', 'sol-radiante', 'saturno', 'jardim-lunar', 'dragao-chamas', 'juramento', 'buraco-negro', 'jardim', 'eclipse', 'fenix-astral', 'aurora']).map((id) => {
     const m = COS.modelos.find((x) => x[0] === id);
-    return '<label><input type="radio" name="aura" value="' + id + '"' + (i ? '' : ' checked') + '><img src="img/cos/' + id + '.webp" width="56" height="56" alt="" loading="lazy" decoding="async">' + esc(m[1]) + '</label>';
+    return '<label><input type="radio" name="aura" value="' + id + '"' + (id === 'guerreiro-lunar' ? ' checked' : '') + '><img src="img/cos/' + id + '.webp" width="56" height="56" alt="" loading="lazy" decoding="async">' + esc(m[1]) + '</label>';
   }).join('\n          '),
   lugares: () => '<label><input type="radio" name="lugar" value="todos" checked>Todos</label>' + COS.lugares.map(([id, nome]) => '<label><input type="radio" name="lugar" value="' + id + '">' + esc(nome) + ' <small>' + COS.modelos.filter((m) => m[2] === id).length + '</small></label>').join(''),
   galeria: () => '<ul class="galeria" id="galeria">' + COS.modelos.map(([id, nome, lugar]) => '<li data-lugar="' + lugar + '"><img src="img/cos/' + id + '.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span>' + esc(nome) + '</span></li>').join('\n') + '</ul>',
