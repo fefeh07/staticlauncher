@@ -12,6 +12,8 @@ const Pedacos = require('./fonte/js/pedacos.js');
 const SRC = path.join(__dirname, 'fonte'), OUT = path.join(__dirname, 'docs');
 const SITE = 'https://fefeh07.github.io/staticlauncher/';
 const VERSION = '3.0.0';
+/** A versão do Static Client que vem com ele. */
+const CLIENT = '2.0.0';
 /** O instalador público. Enquanto for null, o site diz que o download ainda não foi aberto. */
 const DOWNLOAD = JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')).url ? JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')) : null;
 /** Contato público (e-mail) para dúvidas, direitos autorais e dados pessoais. Vazio: a página legal sai sem ele e o gerador avisa. */
@@ -183,6 +185,7 @@ ${file === 'index.html' ? '<script src="js/cenario.js" defer></script>\n<script 
 const CAT = { hud: 'HUD', mecanica: 'Mecânicas', visual: 'Visual' };
 const blocks = {
   versao: () => VERSION,
+  'versao-client': () => CLIENT,
   contato: () => (CONTATO ? '<p>Para dúvidas, direitos autorais ou para apagar os seus dados, escreva para <a href="mailto:' + esc(CONTATO) + '">' + esc(CONTATO) + '</a>.</p>' : ''),
   total: () => String(MODS.length),
   cenario: (id) => Cenario.scene(id, true),

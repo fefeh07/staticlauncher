@@ -1,6 +1,6 @@
 # Site do Static Launcher 3.0
 
-**Versão atual do launcher: 3.0.0.**
+**Versões atuais: Static Launcher 3.0.0 e Static Client 2.0.0.**
 
 O site do [Static Launcher](https://fefeh07.github.io/staticlauncher/), um launcher de Minecraft grátis para Windows, e do Static Client, o mod que vem com ele.
 
