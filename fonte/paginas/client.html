@@ -45,13 +45,43 @@ descricao: Todos os {{total}} mods do Static Client, as 11 versões, o menu, o e
   </div>
 </section>
 
-<section class="layer geode">
-  {{borda cosmeticos}}{{minerio cosmeticos | 7}}
+<section class="layer geode" id="cosmeticos">
+  {{borda cosmeticos}}{{minerio cosmeticos | 9}}
+  <div class="wrap">
+    <div class="split mid vitrine">
+      <div class="provador">{{aura espiral-fogo | Jogador usando a aura escolhida, em movimento}}</div>
+      <div>
+        <h2>{{cosmeticos}} cosméticos 3D, de graça</h2>
+        <p class="lead gap-s">Modelados do zero para o Static Client, e todos se mexem. Escolha uma aura e veja como ela fica. Eles chegam na próxima versão.</p>
+        <fieldset class="pick gap-m"><legend>Auras</legend><div>
+          {{vitrine}}
+        </div></fieldset>
+      </div>
+    </div>
+    <div class="fotos gap">
+      <figure>{{img cos/a/jogo-fenix | No jogo: asas de fênix, coroa real e cauda de sereia}}</figure>
+      <figure>{{img cos/a/jogo-portal | No jogo: o Portal Arcano girando nas costas do jogador}}</figure>
+      <figure>{{img cos/a/jogo-flores | No jogo: coroa de flores, máscara de raposa, pinguim no ombro e pétalas}}</figure>
+      <figure>{{img cos/a/jogo-galaxia | No jogo: asas de galáxia, elmo de cavaleiro e vagalumes}}</figure>
+    </div>
+    <p class="note gap-s">Fotos tiradas dentro do Minecraft 1.21.1, com o Static Client.</p>
+    <h3 class="gap">Todos os modelos</h3>
+    <div class="filter">
+      <fieldset class="pick"><legend>Onde vai</legend><div>{{lugares}}</div></fieldset>
+    </div>
+    <p class="count" id="conta-cos" role="status">{{cosmeticos}} modelos</p>
+    {{galeria}}
+    <p class="note gap-s">Dá para usar um de cada lugar ao mesmo tempo, junto com a capa.</p>
+  </div>
+</section>
+
+<section class="layer deep">
+  {{borda capas}}{{minerio capas | 6}}
   <div class="wrap">
     <div class="split mid">
       <div>
-        <h2>Cosméticos de graça</h2>
-        <p class="lead gap-s">Sete capas desenhadas pelo próprio client, com as cores que você escolher, asas, auréola, cartola e coroa.</p>
+        <h2>Capas com as suas cores</h2>
+        <p class="lead gap-s">Sete capas desenhadas pelo próprio client, com as cores que você escolher, mais asas, auréola, cartola e coroa simples.</p>
         <ul class="plain gap-m">
           <li>Quem também usa o Static Client <b>vê a sua capa, as asas e a auréola</b>. O chapéu só você vê.</li>
           <li>Dá para desligar os dois lados: <b>não mostrar os seus</b> e <b>não ver os dos outros</b>.</li>

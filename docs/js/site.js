@@ -209,6 +209,39 @@
     mark();
   }
 
+  // auras: parada até aparecer; na tela, e com as animações ligadas, entra a imagem que se mexe
+  const auras = $$('.aura');
+  if (auras.length) {
+    const visiveis = new Set();
+    const poe = (el) => {
+      const id = el.dataset.aura, quer = 'img/cos/a/' + id + (visiveis.has(el) && !calmo() ? '-anima' : '') + '.webp';
+      if (el.dataset.quer === quer) return;
+      el.dataset.quer = quer;
+      const nova = new Image();
+      nova.src = quer;
+      nova.decode().catch(() => { /* a parada continua no lugar */ }).then(() => { if (nova.naturalWidth && el.dataset.quer === quer) el.src = quer; });
+    };
+    const olho = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); poe(e.target); }), { rootMargin: '60px' });
+    auras.forEach((el) => olho.observe(el));
+    new MutationObserver(() => auras.forEach(poe)).observe(root, { attributes: true, attributeFilter: ['class'] });
+    const palco = $('.provador .aura'), escolhe = (r) => { if (palco.dataset.aura === r.value) return; palco.dataset.aura = r.value; palco.src = 'img/cos/a/' + r.value + '.webp'; palco.alt = 'Jogador usando a aura ' + r.parentNode.textContent.trim(); poe(palco); };
+    $$('input[name=aura]').forEach((r) => { if (r.checked) escolhe(r); r.addEventListener('change', () => escolhe(r)); });
+  }
+
+  // galeria de cosméticos: mostra só o lugar escolhido
+  const galeria = $('#galeria');
+  if (galeria) {
+    const itens = $$('li', galeria), conta = $('#conta-cos');
+    const mostra = () => {
+      const lugar = $('input[name=lugar]:checked').value;
+      let n = 0;
+      for (const li of itens) { const ok = lugar === 'todos' || li.dataset.lugar === lugar; li.hidden = !ok; if (ok) n++; }
+      conta.textContent = n + ' modelos';
+    };
+    $$('input[name=lugar]').forEach((r) => r.addEventListener('change', mostra));
+    mostra();
+  }
+
   // lista de mods do client: busca e categoria
   const list = $('#lista-mods');
   if (list) {

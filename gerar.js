@@ -14,7 +14,12 @@ const SITE = 'https://fefeh07.github.io/staticlauncher/';
 const VERSION = '3.0.0';
 /** O instalador público. Enquanto for null, o site diz que o download ainda não foi aberto. */
 const DOWNLOAD = JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')).url ? JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')) : null;
+/** Contato público (e-mail) para dúvidas, direitos autorais e dados pessoais. Vazio: a página legal sai sem ele e o gerador avisa. */
+const CONTATO = '';
 const MODS = JSON.parse(fs.readFileSync(path.join(SRC, 'mods.json'), 'utf8'));
+const COS = JSON.parse(fs.readFileSync(path.join(SRC, 'cosmeticos.json'), 'utf8'));
+/** A página de aviso legal e privacidade só sai quando o dono aprovar o texto: até lá, nem a página nem os links para ela. */
+const LEGAL = false;
 const CLIENTS = ['1.7.10', '1.8.9', '1.12.2', '1.16.5', '1.17.1', '1.18.2', '1.19.4', '1.20.1', '1.20.4', '1.21.1', '26.3'];
 
 const TEMAS = [['esmeralda', 'Esmeralda', '#1A1C1E', '#EEF1F0', '#3CCB8B'], ['neve', 'Neve', '#F3F6F4', '#17201C', '#0B7D56'], ['azul', 'Azul', '#06080D', '#E6EBF5', '#2F7BFF'],
@@ -163,8 +168,9 @@ ${body}
 <footer class="foot">
   <div class="wrap">
     <p class="brand">${LOGO}<span>Static Launcher ${VERSION}</span></p>
-    <nav aria-label="Rodapé">${NAV.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('')}<a href="index.html#perguntas">Perguntas</a></nav>
-    <p>© 2026 fefeh07. Todos os direitos reservados. O Static Launcher não é oficial do Minecraft e não tem ligação com a Mojang Studios ou a Microsoft. Minecraft é marca da Mojang Studios.</p>
+    <nav aria-label="Rodapé">${NAV.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('')}<a href="index.html#perguntas">Perguntas</a>${LEGAL ? '<a href="legal.html"' + (file === 'legal.html' ? ' aria-current="page"' : '') + '>Aviso legal e privacidade</a>' : ''}</nav>
+    <p><b>Não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft nem associado a elas.</b> <span lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</span></p>
+    <p>© 2026 fefeh07. Todos os direitos reservados. O nome, a marca e o conteúdo do Minecraft são da Mojang e da Microsoft.</p>
     <p class="mexe"><button type="button" aria-pressed="true">Animações ligadas</button></p>
   </div>
 </footer>
@@ -177,10 +183,21 @@ ${file === 'index.html' ? '<script src="js/cenario.js" defer></script>\n<script 
 const CAT = { hud: 'HUD', mecanica: 'Mecânicas', visual: 'Visual' };
 const blocks = {
   versao: () => VERSION,
+  contato: () => (CONTATO ? '<p>Para dúvidas, direitos autorais ou para apagar os seus dados, escreva para <a href="mailto:' + esc(CONTATO) + '">' + esc(CONTATO) + '</a>.</p>' : ''),
   total: () => String(MODS.length),
   cenario: (id) => Cenario.scene(id, true),
   pedacos: (id) => Pedacos.html(id),
   palco,
+  cosmeticos: () => String(COS.modelos.length),
+  'legal-servico': () => (LEGAL ? '<p class="gap-s"><a class="more" href="legal.html#servico">Tudo o que o serviço guarda</a></p>' : ''),
+  /** Aura grande que se mexe: a imagem parada vem no HTML e o site.js troca pela animada quando ela está na tela. */
+  aura: (id, alt, now) => '<img class="aura" src="img/cos/a/' + id + '.webp" data-aura="' + id + '" width="420" height="420" alt="' + esc(alt) + '"' + (now ? '' : ' loading="lazy"') + ' decoding="async">',
+  vitrine: () => ['espiral-fogo', 'dragao-espiritual', 'carpas', 'galaxia', 'melodia', 'petalas', 'tempestade', 'aurora', 'portal', 'runas'].map((id, i) => {
+    const m = COS.modelos.find((x) => x[0] === id);
+    return '<label><input type="radio" name="aura" value="' + id + '"' + (i ? '' : ' checked') + '><img src="img/cos/' + id + '.webp" width="56" height="56" alt="" loading="lazy" decoding="async">' + esc(m[1]) + '</label>';
+  }).join('\n          '),
+  lugares: () => '<label><input type="radio" name="lugar" value="todos" checked>Todos</label>' + COS.lugares.map(([id, nome]) => '<label><input type="radio" name="lugar" value="' + id + '">' + esc(nome) + ' <small>' + COS.modelos.filter((m) => m[2] === id).length + '</small></label>').join(''),
+  galeria: () => '<ul class="galeria" id="galeria">' + COS.modelos.map(([id, nome, lugar]) => '<li data-lugar="' + lugar + '"><img src="img/cos/' + id + '.webp" width="128" height="128" alt="" loading="lazy" decoding="async"><span>' + esc(nome) + '</span></li>').join('\n') + '</ul>',
   cristais,
   bioma: (id) => 'b-' + Cenario.biomeOf(id).id,
   borda: edge,
@@ -212,7 +229,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 for (const d of ['css', 'js', 'img', 'fonts']) fs.cpSync(path.join(SRC, d), path.join(OUT, d), { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const made = [];
-for (const f of fs.readdirSync(path.join(SRC, 'paginas')).filter((x) => x.endsWith('.html'))) {
+for (const f of fs.readdirSync(path.join(SRC, 'paginas')).filter((x) => x.endsWith('.html') && (LEGAL || x !== 'legal.html'))) {
   const raw = read('paginas/' + f), m = /^<!--\s*([\s\S]*?)-->\s*/.exec(raw);
   const meta = Object.fromEntries(m[1].trim().split(/\r?\n/).map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), fill(l.slice(i + 1).trim(), {}, f)]; }));
   let html = page(f, meta, fill(raw.slice(m[0].length), meta, f));
@@ -222,4 +239,4 @@ for (const f of fs.readdirSync(path.join(SRC, 'paginas')).filter((x) => x.endsWi
   if (f !== '404.html') made.push(SITE + (f === 'index.html' ? '' : f));
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + made.map((u) => '  <url><loc>' + u + '</loc></url>').join('\n') + '\n</urlset>\n');
-console.log('gerado: ' + made.length + ' páginas, download ' + (DOWNLOAD ? 'aberto' : 'fechado'));
+console.log('gerado: ' + made.length + ' páginas, download ' + (DOWNLOAD ? 'aberto' : 'fechado') + (CONTATO ? '' : ' | FALTA o contato público (CONTATO no gerar.js)'));

@@ -161,13 +161,21 @@ descricao: Launcher offline de Minecraft, grátis para Windows. Escolha um nick 
         <div><dt>PvP</dt><dd>CPS, Keystrokes, alcance, combo, alvo, mira própria e as animações da 1.7.</dd></div>
         <div><dt>Sobrevivência</dt><dd>Bloco na mira, local da morte, coordenadas do Nether, luz e aviso de durabilidade.</dd></div>
         <div><dt>Gráfico de quadros</dt><dd>FPS médio e 1% low ao vivo, para ver as travadinhas que a média esconde.</dd></div>
-        <div><dt>Cosméticos grátis</dt><dd>Capas, asas, auréola e chapéu. Quem também usa o Static Client vê a capa, as asas e a auréola.</dd></div>
+        <div><dt>Cosméticos grátis</dt><dd>{{cosmeticos}} modelos 3D animados, além das capas. Chapéus, asas, caudas, bichinhos de ombro e auras.</dd></div>
       </dl>
       <div>
         <h3>Funciona em 11 versões</h3>
         <div class="gap-s">{{versoes}}</div>
         <p class="gap-m"><a class="more" href="client.html">Ver os {{total}} mods e como usar</a></p>
       </div>
+    </div>
+    <div class="gap cos-faixa">
+      <div>
+        <h3>{{cosmeticos}} cosméticos 3D, todos animados</h3>
+        <p class="lead gap-s">Um dragão que dá voltas em você, carpas nadando, uma tempestade só sua. Chegam na próxima versão, de graça.</p>
+        <p class="gap-m"><a class="btn" href="client.html#cosmeticos">Ver os {{cosmeticos}} cosméticos</a></p>
+      </div>
+      <div class="trio">{{aura dragao-espiritual | Jogador com um dragão verde-água voando em espiral em volta dele}}{{aura petalas | Jogador no meio de pétalas de cerejeira caindo}}{{aura espiral-fogo | Jogador envolvido por uma espiral de fogo}}</div>
     </div>
   </div>
 </section>
@@ -205,7 +213,7 @@ descricao: Launcher offline de Minecraft, grátis para Windows. Escolha um nick 
       <h2>Quatro mascotes, quatro gênios</h2>
       <p class="lead gap-s">Elas dão bom dia, comemoram quando o jogo abre e reclamam se for o caso. Escolha uma ou esconda todas. Clique nelas para conversar.</p>
       <div class="mascots gap-m">
-        <button type="button" class="b-planicie" data-src="img/m-sora-feliz.webp" data-fala="Tarde perfeita pra ganhar umas partidas!"><span class="palco">{{palco planicie | fundo}}<q>Acordei cheia de energia! Bora jogar?!</q><span class="corpo">{{img m-sora-grama | | 240px}}</span>{{palco planicie | frente}}</span><strong>Sora</strong><small>Animada, comemora tudo</small></button>
+        <button type="button" class="b-planicie" data-src="img/m-sora-bebida.webp" data-fala="Tarde perfeita pra ganhar umas partidas!"><span class="palco">{{palco planicie | fundo}}<q>Acordei cheia de energia! Bora jogar?!</q><span class="corpo">{{img m-sora-feliz | | 240px}}</span>{{palco planicie | frente}}</span><strong>Sora</strong><small>Animada, comemora tudo</small></button>
         <button type="button" class="b-taiga" data-src="img/m-feh-contente.webp" data-fala="...que bom que você veio."><span class="palco">{{palco taiga | fundo}}<q>...quer jogar um pouquinho?</q><span class="corpo">{{img m-feh-timida | | 200px}}</span>{{palco taiga | frente}}</span><strong>Feh</strong><small>Tímida, fala baixinho</small></button>
         <button type="button" class="b-montanha" data-src="img/m-mat-oculos.webp" data-fala="Bom horário para treinar a mira. Já deixei tudo pronto."><span class="palco">{{palco montanha | fundo}}<q>Dica: uma pausa a cada hora ajuda a jogar melhor.</q><span class="corpo">{{img m-mat-acenando | | 150px}}</span>{{palco montanha | frente}}</span><strong>Mat</strong><small>Inteligente, cheia de dicas</small></button>
         <button type="button" class="b-deserto" data-src="img/m-lia-brava.webp" data-fala="Vai logo, abre esse jogo."><span class="palco">{{palco deserto | fundo}}<q>Achei que não ia aparecer hoje.</q><span class="corpo">{{img m-lia-apontando | | 190px}}</span>{{palco deserto | frente}}</span><strong>Lia</strong><small>Brava, mas espera por você</small></button>
@@ -265,12 +273,14 @@ descricao: Launcher offline de Minecraft, grátis para Windows. Escolha um nick 
         </ul>
       </div>
       <div>
-        <h3>No serviço do Static, se você criar uma conta</h3>
+        <h3>No serviço do Static</h3>
         <ul class="plain gap-s">
-          <li><b>Nick, skin e cosméticos</b>, para os outros jogadores verem.</li>
+          <li><b>Nick, skin e cosméticos</b>, para os outros jogadores verem. O nick é registrado mesmo sem senha, para ninguém mais usar.</li>
           <li><b>A senha</b>, guardada de um jeito que não dá para ler de volta.</li>
-          <li><b>Amigos, convites e salas</b>: quem é seu amigo, se está online e a lista de mods de cada sala. Convites somem em 6 horas.</li>
+          <li><b>Amigos, convites e salas</b>: quem é seu amigo, se está online e a lista de mods de cada sala. Convites valem por 6 horas.</li>
+          <li><b>O seu endereço de internet (IP)</b>, por cerca de uma hora, só para barrar abuso.</li>
         </ul>
+        {{legal-servico}}
       </div>
     </div>
   </div>
@@ -283,7 +293,7 @@ descricao: Launcher offline de Minecraft, grátis para Windows. Escolha um nick 
       <h2 class="sticky">Perguntas</h2>
       <div class="faq">
         <details open><summary>É grátis mesmo?</summary><p>É. O launcher, o Static Client, os cosméticos e as salas são grátis para uso pessoal. O código é fechado.</p></details>
-        <details><summary>Preciso de conta original?</summary><p>Para usar o launcher, não. Ele é offline: você escolhe um nick e joga sozinho, nos mundos dos amigos e em servidores que aceitam contas offline.</p><p>O Minecraft continua sendo um jogo pago, da Mojang. O launcher não dá nem substitui a licença dele.</p></details>
+        <details><summary>Preciso de conta original?</summary><p>Para usar o launcher, não. Ele é offline: você escolhe um nick e joga sozinho, nos mundos dos amigos e em servidores que aceitam contas offline.</p><p>O Minecraft continua sendo um jogo pago, da Mojang. O launcher não vende, não dá e não substitui a licença dele: para jogar, você precisa ter comprado o Minecraft.</p></details>
         <details><summary>Em quais servidores dá para entrar?</summary><p>Nos que aceitam contas offline. Quem conferir a conta original, como o Hypixel, não deixa entrar. Na dúvida, pergunte ao dono ou veja o site do servidor.</p></details>
         <details><summary>Tenho conta original. Dá para usar o Static Client?</summary><p>Dá, mas não pelo login do Static, que não existe. Na aba Conta, um botão instala o Static Client no launcher da Mojang. Você entra por lá, com os mesmos mods e mundos.</p></details>
         <details><summary>O Windows disse que protegeu o computador. É vírus?</summary><p>Esse aviso aparece porque o instalador ainda não tem assinatura digital, que é paga. Clique em Mais informações e depois em Executar assim mesmo. Só faça isso com o arquivo baixado por este site.</p></details>

@@ -20,6 +20,8 @@ Para abrir o download, preencha `fonte/download.json` com o endereço do instala
 
 ## Direitos
 
-© 2026 fefeh07. Todos os direitos reservados. A fonte Rubik tem licença própria, a SIL Open Font License, em `fonte/fonts/rubik-LICENSE.txt`.
+© 2026 fefeh07. Todos os direitos reservados, menos o que é de outras pessoas. A fonte Rubik tem licença própria, a SIL Open Font License, em `fonte/fonts/rubik-LICENSE.txt`.
 
 O Static Launcher não é um produto oficial do Minecraft. Não foi aprovado pela Mojang Studios nem pela Microsoft e não tem ligação com elas.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
