@@ -7,6 +7,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const Cenario = require('./fonte/js/cenario.js');
+const Pedacos = require('./fonte/js/pedacos.js');
 
 const SRC = path.join(__dirname, 'fonte'), OUT = path.join(__dirname, 'docs');
 const SITE = 'https://fefeh07.github.io/staticlauncher/';
@@ -41,18 +42,20 @@ function img(name, alt, sizes, now, cls) {
     + (now ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
 }
 
-/** Borda em blocos entre duas camadas do chão: sempre a mesma para o mesmo nome. */
-function edge(seed) {
-  const r = Cenario.random(Cenario.hash('borda:' + seed)), cols = 160;
-  let d = '', x = 0, h = 2;
+const box = (x, y, w, h) => 'M' + x + ' ' + y + 'h' + w + 'v' + h + 'h-' + w + 'z';
+/** Trechos da borda em blocos entre duas camadas, [x, largura, altura]: sempre os mesmos para o mesmo nome. */
+function degraus(seed) {
+  const r = Cenario.random(Cenario.hash('borda:' + seed)), cols = 160, out = [];
+  let x = 0, h = 2;
   while (x < cols) {
     const w = Math.min(cols - x, 2 + Math.floor(r() * 7));
     h = Math.max(1, Math.min(4, h + (r() < 0.5 ? -1 : 1)));
-    d += 'M' + x + ' ' + (4 - h) + 'h' + w + 'v' + h + 'h-' + w + 'z';
+    out.push([x, w, h]);
     x += w;
   }
-  return '<svg class="edge" viewBox="0 0 160 4" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '"/></svg>';
+  return out;
 }
+const edge = (seed) => '<svg class="edge" viewBox="0 0 160 4" shape-rendering="crispEdges" aria-hidden="true"><path d="' + degraus(seed).map(([x, w, h]) => box(x, 4 - h, w, h)).join('') + '"/></svg>';
 /** Minérios nas laterais de uma camada (só em telas largas): grupinhos de blocos. */
 function ores(seed, n) {
   const r = Cenario.random(Cenario.hash('minerio:' + seed));
@@ -65,6 +68,51 @@ function ores(seed, n) {
   }
   const s = (c, d) => '<svg class="ores ' + c + '" viewBox="0 0 8 60" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '"/></svg>';
   return s('l', left) + s('r', right);
+}
+
+/** O lugar de cada mascote: uma janela do bioma (fundo) e uma faixa de grama na frente dos pés dela (frente). */
+function palco(bioma, lado) {
+  const svg = (d) => '<svg class="' + lado + '" viewBox="416 0 64 30" width="512" height="240" shape-rendering="crispEdges" aria-hidden="true">' + d + '</svg>';
+  if (lado === 'fundo') {
+    let n = 1;
+    while (Cenario.biomeOf('mascote ' + n).id !== bioma) n++;
+    return svg(Pedacos.recorte(Pedacos.camadas(Cenario.scene('mascote ' + n)), 416, 480));
+  }
+  const r = Cenario.random(Cenario.hash('palco:' + bioma));
+  let chao = '', topo = '';
+  for (let x = 0; x < 64;) {
+    const w = Math.min(64 - x, 3 + Math.floor(r() * 6)), h = Math.abs(x + w / 2 - 32) < 13 ? 3 : 3 + Math.floor(r() * 3);
+    chao += 'M' + (416 + x) + ' ' + (30 - h) + 'h' + w + 'v' + h + 'h-' + w + 'z';
+    topo += 'M' + (416 + x) + ' ' + (30 - h) + 'h' + w + 'v1h-' + w + 'z';
+    x += w;
+  }
+  return svg('<path class="c-near" d="' + chao + '"/><path class="c-top" d="' + topo + '"/>');
+}
+/** Cristais de ametista no teto do geodo: seguem os degraus da borda dele, em grupos, com alguns brilhos. */
+function cristais(seed) {
+  const r = Cenario.random(Cenario.hash('cristal:' + seed)), teto = [];
+  for (const [x, w, h] of degraus(seed)) for (let i = 0; i < w * 2; i++) teto[x * 2 + i] = (4 - h) * 2;
+  let forro = '', out = '', luz = '', n = 0, perto = 0;
+  for (const [x, w, h] of degraus(seed)) forro += box(x * 2, (4 - h) * 2, w * 2, 1);
+  for (let x = 2; x < 308;) {
+    const claro = r() < 0.4, tam = 2 + Math.floor(r() * 3), alto = Math.floor(r() * tam);
+    let a = '', b = '', c = '', ponta = null;
+    for (let i = 0; i < tam; i++) {
+      const w = i === alto ? 3 + Math.floor(r() * 2) : 2 + Math.floor(r() * 2);
+      const len = i === alto ? (claro ? 8 : 5) + Math.floor(r() * 5) : 2 + Math.floor(r() * 4);
+      const y = Math.min(teto[x], teto[x + w - 1]);
+      // ponta em degraus: as beiradas acabam antes do meio
+      a += box(x, y, 1, len - (w > 2 ? 2 : 1));
+      if (w > 2) b += box(x + 1, y, w - 2, len);
+      c += box(x + w - 1, y, 1, len - (w > 2 ? 1 : 0));
+      if (i === alto) ponta = [x + w / 2, y + len];
+      x += w;
+    }
+    out += '<g class="k' + (claro ? ' vivo' : '') + ' k' + (n++ % 7) + '"><path class="k-a" d="' + a + '"/><path class="k-b" d="' + b + '"/><path class="k-c" d="' + c + '"/></g>';
+    if (claro && x - perto > 26) { const [u, v] = [ponta[0] + 1, ponta[1] - 2]; perto = x; luz += '<path class="luz" d="' + box(u + 0.4, v - 0.8, 0.2, 2.6) + box(u - 0.8, v + 0.4, 2.6, 0.2) + box(u + 0.2, v + 0.2, 0.6, 0.6) + '"/>'; }
+    x += 3 + Math.floor(r() * 11);
+  }
+  return '<svg class="cristais" viewBox="0 0 320 22" shape-rendering="crispEdges" aria-hidden="true"><path class="forro" d="' + forro + '"/>' + out + luz + '</svg>';
 }
 
 const LOGO = '<svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><path d="M64.0 10.0 L110.8 37.0 L110.8 91.0 L64.0 118.0 L17.2 91.0 L17.2 37.0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><path d="M64 16 95 64 64 112 33 64Z" fill="currentColor"/><path d="M64 16 64 64 33 64Z" fill="#FFFFFF" fill-opacity=".5"/><path d="M64 64 95 64 64 112Z" fill="#000000" fill-opacity=".38"/><path d="M64 46 67.6 60.4 82 64 67.6 67.6 64 82 60.4 67.6 46 64 60.4 60.4Z" fill="#FFFFFF"/></svg>';
@@ -117,9 +165,10 @@ ${body}
     <p class="brand">${LOGO}<span>Static Launcher ${VERSION}</span></p>
     <nav aria-label="Rodapé">${NAV.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('')}<a href="index.html#perguntas">Perguntas</a></nav>
     <p>© 2026 fefeh07. Todos os direitos reservados. O Static Launcher não é oficial do Minecraft e não tem ligação com a Mojang Studios ou a Microsoft. Minecraft é marca da Mojang Studios.</p>
+    <p class="mexe"><button type="button" aria-pressed="true">Animações ligadas</button></p>
   </div>
 </footer>
-${file === 'index.html' ? '<script src="js/cenario.js" defer></script>\n' : ''}<script src="js/site.js" defer></script>
+${file === 'index.html' ? '<script src="js/cenario.js" defer></script>\n<script src="js/pedacos.js" defer></script>\n' : ''}<script src="js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -130,6 +179,9 @@ const blocks = {
   versao: () => VERSION,
   total: () => String(MODS.length),
   cenario: (id) => Cenario.scene(id, true),
+  pedacos: (id) => Pedacos.html(id),
+  palco,
+  cristais,
   bioma: (id) => 'b-' + Cenario.biomeOf(id).id,
   borda: edge,
   minerio: (seed, n) => ores(seed, Number(n)),

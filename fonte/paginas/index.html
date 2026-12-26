@@ -1,15 +1,17 @@
 <!--
 titulo: Static Launcher: qualquer Minecraft com um clique
-descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o Java e os mods, confere tudo e abre. Com salas de mods, convites, skins e o Static Client.
+descricao: Launcher offline de Minecraft, grátis para Windows. Escolha um nick e jogue sozinho, com os amigos ou em servidores que aceitam contas offline. Com mods, salas, skins e o Static Client.
 -->
 <section class="sky {{bioma SMP dos amigos}}" id="topo">
   <button class="sun" type="button" aria-label="Trocar dia e noite"></button>
-  <i class="cloud a"></i><i class="cloud b"></i>
+  <i class="cloud a"></i><i class="cloud b"></i><i class="cloud c"></i>
   <div class="hero">
     <div class="hero-text">
       <h1>Qualquer Minecraft, com um clique</h1>
-      <p class="lead">O Static Launcher baixa o jogo, o loader, o Java e os mods da versão que você escolher, confere cada arquivo e abre. É grátis, para Windows 10 e 11.</p>
+      <p class="lead">O Static Launcher baixa o jogo, o Java e os mods da versão que você escolher e abre. É offline: escolha um nick e jogue sozinho, com os amigos ou em servidores que aceitam contas offline.</p>
       <p class="cta">{{botao-baixar}} <a href="guia.html">Ler o guia</a></p>
+      <p class="os">Grátis, para Windows 10 e 11.</p>
+      <p class="os ligar" role="status">O seu Windows está com as animações desligadas. <button type="button">Ligar aqui no site</button></p>
       <div class="seed">
         <label for="nome">Dê um nome para uma instância</label>
         <input id="nome" type="text" value="SMP dos amigos" maxlength="40" autocomplete="off" spellcheck="false">
@@ -17,11 +19,11 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
       </div>
     </div>
     <div class="stand">
-      {{img m-sora-comemorando | | 158px | agora}}
+      {{img m-sora-feliz | | 190px | agora}}
       {{img inicio | Tela inicial do Static Launcher 3.0: menu à esquerda, paisagem da instância 1.8.9, instâncias recentes e o botão Jogar | (max-width: 1080px) 92vw, 720px | agora}}
     </div>
   </div>
-  <div class="land">{{cenario SMP dos amigos}}</div>
+  <div class="land">{{pedacos SMP dos amigos}}</div>
 </section>
 
 <nav class="alt" aria-label="Partes da página">
@@ -35,6 +37,7 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
   <a href="#dados"><span>Seus dados</span>-40</a>
   <a href="#perguntas"><span>Perguntas</span>-52</a>
   <a href="#baixar"><span>Baixar</span>-64</a>
+  <i class="alt-now"></i>
 </nav>
 
 <section class="layer soil" id="recursos">
@@ -44,6 +47,11 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
       <div class="sticky">
         <h2>O que acontece quando você clica em Jogar</h2>
         <p class="lead gap-s">Você escolhe a versão. O resto é trabalho do launcher, sempre nesta ordem.</p>
+        <div class="demo gap-m">
+          <div class="demo-info" aria-hidden="true"><b>1.21.1</b> <span>Fabric</span><p class="demo-msg">Pronto para jogar</p><i class="demo-bar"></i></div>
+          <button class="demo-jogar" type="button"><svg viewBox="0 0 12 14" width="13" height="15" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor"/></svg>Jogar</button>
+        </div>
+        <p class="note gap-s">É uma demonstração: clique e acompanhe os passos.</p>
       </div>
       <ol class="steps">
         <li><div><h3>Baixa o jogo direto da Mojang</h3><p>Bibliotecas, texturas e sons são baixados uma vez e servem para todas as instâncias. Se a internet cair, continua de onde parou.</p></div></li>
@@ -58,16 +66,29 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
       <h2>Quatro jeitos de jogar cada versão</h2>
       <p class="lead gap-s">Cada versão com cada tipo é uma instância separada, com os próprios mods, mundos, opções e texturas. Nada se mistura.</p>
       <div class="scroll-x gap-m" tabindex="0" role="region" aria-label="Tipos de instância">
-        <table>
+        <table class="tipos">
           <thead><tr><th scope="col">Tipo</th><th scope="col">O que vem junto</th><th scope="col">Versões do jogo</th><th scope="col">Bom para</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Client</th><td>Fabric e o Static Client, com {{total}} mods e menu próprio</td><td>11 versões, da 1.7.10 à 26.3</td><td>PvP e quem quer tudo pronto</td></tr>
-            <tr><th scope="row">Fabric</th><td>Fabric e a Fabric API (Legacy Fabric nas antigas)</td><td>Da 1.8 em diante, onde há Fabric estável</td><td>Montar a sua lista de mods</td></tr>
-            <tr><th scope="row">Forge</th><td>Forge, pelo instalador oficial</td><td>Da 1.13 em diante</td><td>Modpacks grandes</td></tr>
-            <tr><th scope="row">Vanilla</th><td>Só o jogo</td><td>Todas, da 1.8 em diante</td><td>Jogar sem mods</td></tr>
+            <tr><th scope="row">Client</th><td data-l="Vem com">Fabric e o Static Client, com {{total}} mods e menu próprio</td><td data-l="Versões">11 versões, da 1.7.10 à 26.3</td><td data-l="Bom para">PvP e quem quer tudo pronto</td></tr>
+            <tr><th scope="row">Fabric</th><td data-l="Vem com">Fabric e a Fabric API (Legacy Fabric nas antigas)</td><td data-l="Versões">Da 1.8 em diante, onde há Fabric estável</td><td data-l="Bom para">Montar a sua lista de mods</td></tr>
+            <tr><th scope="row">Forge</th><td data-l="Vem com">Forge, pelo instalador oficial</td><td data-l="Versões">Da 1.13 em diante</td><td data-l="Bom para">Modpacks grandes</td></tr>
+            <tr><th scope="row">Vanilla</th><td data-l="Vem com">Só o jogo</td><td data-l="Versões">Todas, da 1.8 em diante</td><td data-l="Bom para">Jogar sem mods</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="gap split wide-r">
+      <div>
+        <h2>Só um nick, sem login</h2>
+        <p class="lead gap-s">O launcher é offline. Ele nunca pede e-mail nem senha da Microsoft ou da Mojang.</p>
+      </div>
+      <dl class="onde">
+        <div><dt>No seu mundo</dt><dd>Jogue sozinho em qualquer versão. Depois de baixar o jogo uma vez, funciona até sem internet.</dd></div>
+        <div><dt>No mundo dos amigos</dt><dd>Todo mundo entra com o próprio nick, pelo convite do launcher ou na mesma rede.</dd></div>
+        <div><dt>Em servidores que aceitam contas offline</dt><dd>Quem decide é o dono do servidor. Muitos pedem para você criar uma senha lá dentro: use uma que não seja de outro lugar.</dd></div>
+        <div class="nao"><dt>Onde não entra</dt><dd>Em servidores que conferem a conta original, como o Hypixel.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -118,7 +139,7 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
         <ul class="plain gap-s">
           <li>Adicione pelo <b>nick do Static</b> e veja quem está online e em que versão está jogando.</li>
           <li>Abra o seu mundo para LAN e o <b>convite sai sozinho</b>, pelo mod gratuito <a href="https://modrinth.com/mod/e4mc" rel="noopener">e4mc</a>.</li>
-          <li>O amigo clica em <b>Entrar</b>, e o launcher abre o jogo na mesma versão e com os mesmos mods.</li>
+          <li>O amigo clica em <b>Entrar</b>, e o launcher abre o jogo na mesma versão e com os mesmos mods. As contas offline entram dos dois lados.</li>
           <li>Funciona do Minecraft <b>1.17 em diante</b>. Só amigos aceitos veem você, e dá para aparecer offline.</li>
         </ul>
       </div>
@@ -128,13 +149,13 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
 </section>
 
 <section class="layer geode" id="client">
-  {{borda geodo}}{{minerio geodo | 9}}
+  {{borda geodo}}{{minerio geodo | 9}}{{cristais geodo}}
   <div class="wrap">
     <div class="head">
       <h2>Static Client: {{total}} mods num menu só</h2>
       <p class="lead">É o mod que vem com o launcher. Aperte <kbd>Shift direito</kbd> no jogo e o menu abre: ligue o que quiser, arraste cada item da tela para o lugar e salve um perfil para cada servidor.</p>
     </div>
-    <figure class="gap-m">{{img jogo-mods | Menu do Static Client dentro do Minecraft 1.21.1, com a lista de {{total}} mods e os perfis | (max-width: 1180px) 92vw, 1180px}}</figure>
+    <figure class="gap-m abre">{{img jogo-mods | Menu do Static Client dentro do Minecraft 1.21.1, com a lista de {{total}} mods e os perfis | (max-width: 1180px) 92vw, 1180px}}</figure>
     <div class="split gap">
       <dl class="facts two">
         <div><dt>PvP</dt><dd>CPS, Keystrokes, alcance, combo, alvo, mira própria e as animações da 1.7.</dd></div>
@@ -182,22 +203,29 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
 
     <div class="gap">
       <h2>Quatro mascotes, quatro gênios</h2>
-      <p class="lead gap-s">Elas dão bom dia, comemoram quando o jogo abre e reclamam se for o caso. Escolha uma ou esconda todas. Clique para ouvir o que cada uma tem a dizer.</p>
+      <p class="lead gap-s">Elas dão bom dia, comemoram quando o jogo abre e reclamam se for o caso. Escolha uma ou esconda todas. Clique nelas para conversar.</p>
       <div class="mascots gap-m">
-        <button type="button" data-src="img/m-sora-comemorando.webp" data-fala="Tarde perfeita pra ganhar umas partidas!">{{img m-sora-grama | | 170px}}<strong>Sora</strong><q>Acordei cheia de energia! Bora jogar?!</q></button>
-        <button type="button" data-src="img/m-feh-timida.webp" data-fala="...que bom que você veio.">{{img m-feh-gatinho | | 170px}}<strong>Feh</strong><q>...quer jogar um pouquinho?</q></button>
-        <button type="button" data-src="img/m-mat-apontando.webp" data-fala="Bom horário para treinar a mira. Já deixei tudo pronto.">{{img m-mat-gatinho | | 170px}}<strong>Mat</strong><q>Dica: uma pausa a cada hora ajuda a jogar melhor.</q></button>
-        <button type="button" data-src="img/m-lia-brava.webp" data-fala="Vai logo, abre esse jogo.">{{img m-lia-bebida | | 170px}}<strong>Lia</strong><q>Achei que não ia aparecer hoje.</q></button>
+        <button type="button" class="b-planicie" data-src="img/m-sora-feliz.webp" data-fala="Tarde perfeita pra ganhar umas partidas!"><span class="palco">{{palco planicie | fundo}}<q>Acordei cheia de energia! Bora jogar?!</q><span class="corpo">{{img m-sora-grama | | 240px}}</span>{{palco planicie | frente}}</span><strong>Sora</strong><small>Animada, comemora tudo</small></button>
+        <button type="button" class="b-taiga" data-src="img/m-feh-contente.webp" data-fala="...que bom que você veio."><span class="palco">{{palco taiga | fundo}}<q>...quer jogar um pouquinho?</q><span class="corpo">{{img m-feh-timida | | 200px}}</span>{{palco taiga | frente}}</span><strong>Feh</strong><small>Tímida, fala baixinho</small></button>
+        <button type="button" class="b-montanha" data-src="img/m-mat-oculos.webp" data-fala="Bom horário para treinar a mira. Já deixei tudo pronto."><span class="palco">{{palco montanha | fundo}}<q>Dica: uma pausa a cada hora ajuda a jogar melhor.</q><span class="corpo">{{img m-mat-acenando | | 150px}}</span>{{palco montanha | frente}}</span><strong>Mat</strong><small>Inteligente, cheia de dicas</small></button>
+        <button type="button" class="b-deserto" data-src="img/m-lia-brava.webp" data-fala="Vai logo, abre esse jogo."><span class="palco">{{palco deserto | fundo}}<q>Achei que não ia aparecer hoje.</q><span class="corpo">{{img m-lia-apontando | | 190px}}</span>{{palco deserto | frente}}</span><strong>Lia</strong><small>Brava, mas espera por você</small></button>
       </div>
     </div>
 
-    <div class="gap">
-      <h2>Prefere o visual antigo?</h2>
-      <p class="lead gap-s">Na aba Design, um botão volta para a 2.0 e outro para a 1.0. As funções são as mesmas nos três.</p>
-      <div class="looks gap-m">
-        <figure>{{img inicio | Visual 3.0, em grafite e esmeralda | (max-width: 860px) 92vw, 380px}}<figcaption>3.0, o atual</figcaption></figure>
-        <figure>{{img visual-2 | Visual 2.0, em azul escuro | (max-width: 860px) 92vw, 380px}}<figcaption>2.0</figcaption></figure>
-        <figure>{{img visual-1 | Visual clássico 1.0, em preto e verde-limão | (max-width: 860px) 92vw, 380px}}<figcaption>1.0, o clássico</figcaption></figure>
+    <div class="gap split wide-r mid">
+      <div>
+        <h2>Prefere o visual antigo?</h2>
+        <p class="lead gap-s">Na aba Design, um botão volta para a 2.0 e outro para a 1.0. As funções são as mesmas nos três.</p>
+        <fieldset class="pick looks-pick gap-m"><legend>Visual do launcher</legend><div>
+          <label><input type="radio" name="visual" value="3" checked>3.0, o atual</label>
+          <label><input type="radio" name="visual" value="2">2.0</label>
+          <label><input type="radio" name="visual" value="1">1.0, o clássico</label>
+        </div></fieldset>
+      </div>
+      <div class="telas">
+        {{img inicio | Visual 3.0, em grafite e esmeralda | (max-width: 860px) 92vw, 660px}}
+        {{img visual-2 | Visual 2.0, em azul escuro | (max-width: 860px) 92vw, 660px}}
+        {{img visual-1 | Visual clássico 1.0, em preto e verde-limão | (max-width: 860px) 92vw, 660px}}
       </div>
     </div>
   </div>
@@ -233,7 +261,7 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
         <ul class="plain gap-s">
           <li><b>Mundos, mods, opções e prints</b>, com backup automático dos mundos antes de jogar, se você quiser.</li>
           <li><b>Tempo de jogo e conquistas</b>, contados no próprio launcher.</li>
-          <li><b>Contas salvas</b>, protegidas pela criptografia do Windows.</li>
+          <li><b>Nicks e senhas do Static</b>, protegidos pela criptografia do Windows.</li>
         </ul>
       </div>
       <div>
@@ -255,11 +283,12 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
       <h2 class="sticky">Perguntas</h2>
       <div class="faq">
         <details open><summary>É grátis mesmo?</summary><p>É. O launcher, o Static Client, os cosméticos e as salas são grátis para uso pessoal. O código é fechado.</p></details>
-        <details><summary>Preciso ter comprado o Minecraft?</summary><p>O Minecraft é um jogo pago, da Mojang. Para entrar em servidores que conferem a conta, você precisa da conta original.</p><p>Com a conta do Static, só com nick e senha, dá para jogar sozinho, com amigos e em servidores que aceitam contas não originais.</p></details>
-        <details><summary>Como jogo com a minha conta original?</summary><p>Na aba Conta, clique em Instalar no launcher oficial. O Static Client aparece no launcher da Mojang, e você entra por lá com a sua conta, com os mesmos mods e mundos.</p><p>O login da Microsoft dentro do Static Launcher está pronto, mas depende de uma aprovação que ainda não saiu.</p></details>
+        <details><summary>Preciso de conta original?</summary><p>Para usar o launcher, não. Ele é offline: você escolhe um nick e joga sozinho, nos mundos dos amigos e em servidores que aceitam contas offline.</p><p>O Minecraft continua sendo um jogo pago, da Mojang. O launcher não dá nem substitui a licença dele.</p></details>
+        <details><summary>Em quais servidores dá para entrar?</summary><p>Nos que aceitam contas offline. Quem conferir a conta original, como o Hypixel, não deixa entrar. Na dúvida, pergunte ao dono ou veja o site do servidor.</p></details>
+        <details><summary>Tenho conta original. Dá para usar o Static Client?</summary><p>Dá, mas não pelo login do Static, que não existe. Na aba Conta, um botão instala o Static Client no launcher da Mojang. Você entra por lá, com os mesmos mods e mundos.</p></details>
         <details><summary>O Windows disse que protegeu o computador. É vírus?</summary><p>Esse aviso aparece porque o instalador ainda não tem assinatura digital, que é paga. Clique em Mais informações e depois em Executar assim mesmo. Só faça isso com o arquivo baixado por este site.</p></details>
         <details><summary>O Static Client pode dar banimento?</summary><p>Ele não tem trapaça. Mesmo assim, cada servidor tem as próprias regras, e alguns proíbem coisas como hitboxes visíveis ou brilho máximo. Leia as regras do servidor e desligue o que ele não aceita.</p></details>
-        <details><summary>Já uso outro launcher. Perco alguma coisa?</summary><p>Não. O Static usa uma pasta só dele e não mexe na sua <code>.minecraft</code>, a não ser que você peça para instalar o client no launcher oficial. Dá para trazer perfis do Modrinth App, modpacks e mundos.</p></details>
+        <details><summary>Já uso outro launcher. Perco alguma coisa?</summary><p>Não. O Static usa uma pasta só dele e não mexe na sua <code>.minecraft</code>, a não ser que você peça para instalar o client no launcher da Mojang. Dá para trazer perfis do Modrinth App, modpacks e mundos.</p></details>
         <details><summary>Funciona no Mac ou no Linux?</summary><p>Não. Por enquanto, só no Windows 10 e 11, 64 bits.</p></details>
         <details><summary>Tem em outros idiomas?</summary><p>O launcher tem 8: português, inglês, espanhol, francês, alemão, russo, japonês e chinês. Este site, por enquanto, só em português.</p></details>
       </div>
@@ -270,7 +299,7 @@ descricao: Launcher de Minecraft grátis para Windows. Baixa o jogo, o loader, o
 <section class="layer bed" id="baixar">
   {{borda rocha}}{{minerio rocha | 5}}
   <div class="wrap get">
-    {{img m-sora-feliz | | 190px}}
+    <span class="corpo">{{img m-sora-bebida | | 220px}}</span>
     <h2>Escolha a versão e jogue</h2>
     {{estado-download}}
     <p class="gap-m"><a class="more" href="guia.html#instalar">Como instalar, passo a passo</a></p>
