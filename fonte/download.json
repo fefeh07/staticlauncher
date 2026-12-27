@@ -1,1 +1,6 @@
-{ "url": "", "tamanho": "", "sha256": "" }
+{
+  "versao": "3.1.0",
+  "url": "https://github.com/fefeh07/staticlauncher/releases/download/v3.1.0/Static-Launcher-Setup-3.1.0.exe",
+  "tamanho": "156 MB",
+  "sha256": "aa9e03fdfd03807030b1b2f807124cfd82dd9fb0f8bcdebaa72d621b35bcd69e"
+}

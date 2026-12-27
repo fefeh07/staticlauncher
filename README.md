@@ -1,6 +1,6 @@
-# Site do Static Launcher 3.0
+# Site do Static Launcher 3.1
 
-**Versões atuais: Static Launcher 3.0.0 e Static Client 2.0.0.**
+**Versões atuais: Static Launcher 3.1.0 e Static Client 2.1.0.** [Baixar para Windows](https://fefeh07.github.io/staticlauncher/#baixar)
 
 O site do [Static Launcher](https://fefeh07.github.io/staticlauncher/), um launcher de Minecraft grátis para Windows, e do Static Client, o mod que vem com ele.
 
@@ -18,7 +18,7 @@ As páginas ficam em `fonte/`. O `docs/` é gerado e é o que o GitHub Pages pub
 2. Rode `node gerar.js`. Não precisa instalar nada além do Node.
 3. Envie o `fonte/` e o `docs/` juntos.
 
-Para abrir o download, preencha `fonte/download.json` com o endereço do instalador, o tamanho e o SHA-256, e rode `node gerar.js`. Os botões de baixar aparecem sozinhos.
+A versão e o instalador do botão de baixar ficam em `fonte/download.json`: endereço, tamanho e SHA-256. Mudou, rode `node gerar.js`.
 
 ## Direitos
 

@@ -1,5 +1,5 @@
 <!--
-titulo: Static Launcher 3.0: qualquer Minecraft com um clique
+titulo: Static Launcher 3.1: qualquer Minecraft com um clique
 descricao: Static Launcher {{versao}}, launcher offline de Minecraft, grátis para Windows. Escolha um nick e jogue sozinho, com os amigos ou em servidores que aceitam contas offline. Com mods, salas, skins e o Static Client.
 -->
 <section class="sky {{bioma SMP dos amigos}}" id="topo">
@@ -8,9 +8,9 @@ descricao: Static Launcher {{versao}}, launcher offline de Minecraft, grátis pa
   <div class="hero">
     <div class="hero-text">
       <h1>Qualquer Minecraft, com um clique</h1>
-      <p class="lead">O Static Launcher 3.0 baixa o jogo, o Java e os mods da versão que você escolher e abre. É offline: escolha um nick e jogue sozinho, com os amigos ou em servidores que aceitam contas offline.</p>
+      <p class="lead">O Static Launcher 3.1 baixa o jogo, o Java e os mods da versão que você escolher e abre. É offline: escolha um nick e jogue sozinho, com os amigos ou em servidores que aceitam contas offline.</p>
       <p class="cta">{{botao-baixar}} <a href="guia.html">Ler o guia</a></p>
-      <p class="os"><b>Versão {{versao}}</b>, grátis, para Windows 10 e 11. <a href="novidades.html#v3-0-0">O que mudou na 3.0</a></p>
+      <p class="os"><b>Versão {{versao}}</b>, grátis, para Windows 10 e 11. <a href="novidades.html#v3-1-0">O que mudou na 3.1</a></p>
       <p class="os ligar" role="status">O seu Windows está com as animações desligadas. <button type="button">Ligar aqui no site</button></p>
       <div class="seed">
         <label for="nome">Dê um nome para uma instância</label>
@@ -69,7 +69,7 @@ descricao: Static Launcher {{versao}}, launcher offline de Minecraft, grátis pa
         <table class="tipos">
           <thead><tr><th scope="col">Tipo</th><th scope="col">O que vem junto</th><th scope="col">Versões do jogo</th><th scope="col">Bom para</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Client</th><td data-l="Vem com">Fabric e o Static Client, com {{total}} mods e menu próprio</td><td data-l="Versões">11 versões, da 1.7.10 à 26.3</td><td data-l="Bom para">PvP e quem quer tudo pronto</td></tr>
+            <tr><th scope="row">Client</th><td data-l="Vem com">Fabric e o Static Client, com {{total}} mods e menu próprio</td><td data-l="Versões">{{total-versoes}} versões, da 1.7.10 à 26.4.1</td><td data-l="Bom para">PvP e quem quer tudo pronto</td></tr>
             <tr><th scope="row">Fabric</th><td data-l="Vem com">Fabric e a Fabric API (Legacy Fabric nas antigas)</td><td data-l="Versões">Da 1.8 em diante, onde há Fabric estável</td><td data-l="Bom para">Montar a sua lista de mods</td></tr>
             <tr><th scope="row">Forge</th><td data-l="Vem com">Forge, pelo instalador oficial</td><td data-l="Versões">Da 1.13 em diante</td><td data-l="Bom para">Modpacks grandes</td></tr>
             <tr><th scope="row">Vanilla</th><td data-l="Vem com">Só o jogo</td><td data-l="Versões">Todas, da 1.8 em diante</td><td data-l="Bom para">Jogar sem mods</td></tr>
@@ -152,7 +152,7 @@ descricao: Static Launcher {{versao}}, launcher offline de Minecraft, grátis pa
   {{borda geodo}}{{minerio geodo | 9}}{{cristais geodo}}
   <div class="wrap">
     <div class="head">
-      <h2>Static Client 2.0: {{total}} mods num menu só</h2>
+      <h2>Static Client 2.1: {{total}} mods num menu só</h2>
       <p class="lead">É o mod que vem com o launcher. Aperte <kbd>Shift direito</kbd> no jogo e o menu abre: ligue o que quiser, arraste cada item da tela para o lugar e salve um perfil para cada servidor.</p>
     </div>
     <figure class="gap-m abre">{{img jogo-mods | Menu do Static Client dentro do Minecraft 1.21.1, com a lista de {{total}} mods e os perfis | (max-width: 1180px) 92vw, 1180px}}</figure>
@@ -164,15 +164,15 @@ descricao: Static Launcher {{versao}}, launcher offline de Minecraft, grátis pa
         <div><dt>Cosméticos grátis</dt><dd>{{cosmeticos}} modelos 3D animados, além das capas. Trajes de corpo inteiro, chapéus, asas, caudas, bichinhos de ombro e auras.</dd></div>
       </dl>
       <div>
-        <h3>Funciona em 11 versões</h3>
-        <div class="gap-s">{{versoes}}</div>
+        <h3>Funciona em {{total-versoes}} versões</h3>
+        <div class="gap-s">{{versoes juntas}}</div>
         <p class="gap-m"><a class="more" href="client.html">Ver os {{total}} mods e como usar</a></p>
       </div>
     </div>
     <div class="gap cos-faixa">
       <div>
         <h3>{{cosmeticos}} cosméticos 3D, todos animados</h3>
-        <p class="lead gap-s">Uma armadura lunar que veste do elmo às botas, um sol aceso sobre a sua cabeça, um dragão de escamas dando voltas em você. Novidade do Static Client 2.0, de graça.</p>
+        <p class="lead gap-s">Uma armadura lunar que veste do elmo às botas, um sol aceso sobre a sua cabeça, um dragão de escamas dando voltas em você. Tudo de graça, em todas as versões do client.</p>
         <p class="gap-m"><a class="btn" href="client.html#cosmeticos">Ver os {{cosmeticos}} cosméticos</a></p>
       </div>
       <div class="trio">{{aura guerreiro-lunar | Jogador andando com armadura prateada, elmo com uma lua crescente e capa azul estrelada}}{{aura sol-radiante | Jogador com um sol aceso acima da cabeça e arcos de fogo em volta dos pés}}{{aura dragao-chamas | Jogador com um dragão vermelho de escamas enrolado nele, soltando fogo}}</div>
@@ -297,6 +297,7 @@ descricao: Static Launcher {{versao}}, launcher offline de Minecraft, grátis pa
         <details><summary>Em quais servidores dá para entrar?</summary><p>Nos que aceitam contas offline. Quem conferir a conta original, como o Hypixel, não deixa entrar. Na dúvida, pergunte ao dono ou veja o site do servidor.</p></details>
         <details><summary>Tenho conta original. Dá para usar o Static Client?</summary><p>Dá, mas não pelo login do Static, que não existe. Na aba Conta, um botão instala o Static Client no launcher da Mojang. Você entra por lá, com os mesmos mods e mundos.</p></details>
         <details><summary>O Windows disse que protegeu o computador. É vírus?</summary><p>Esse aviso aparece porque o instalador ainda não tem assinatura digital, que é paga. Clique em Mais informações e depois em Executar assim mesmo. Só faça isso com o arquivo baixado por este site.</p></details>
+        <details><summary>Preciso baixar de novo a cada versão?</summary><p>Não. O launcher procura versão nova ao abrir, baixa em segundo plano, nunca durante uma partida, e avisa quando está pronta. Você clica e ele reabre atualizado, com as contas, os mundos e os mods no lugar.</p></details>
         <details><summary>O Static Client pode dar banimento?</summary><p>Ele não tem trapaça. Mesmo assim, cada servidor tem as próprias regras, e alguns proíbem coisas como hitboxes visíveis ou brilho máximo. Leia as regras do servidor e desligue o que ele não aceita.</p></details>
         <details><summary>Já uso outro launcher. Perco alguma coisa?</summary><p>Não. O Static usa uma pasta só dele e não mexe na sua <code>.minecraft</code>, a não ser que você peça para instalar o client no launcher da Mojang. Dá para trazer perfis do Modrinth App, modpacks e mundos.</p></details>
         <details><summary>Funciona no Mac ou no Linux?</summary><p>Não. Por enquanto, só no Windows 10 e 11, 64 bits.</p></details>

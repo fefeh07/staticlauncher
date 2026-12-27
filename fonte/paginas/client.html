@@ -1,13 +1,13 @@
 <!--
-titulo: Static Client 2.0: {{total}} mods de PvP, HUD e sobrevivência para Minecraft
-descricao: Todos os {{total}} mods do Static Client, as 11 versões, o menu, o editor de HUD, os perfis e os cosméticos. Vem com o Static Launcher, de graça.
+titulo: Static Client 2.1: {{total}} mods de PvP, HUD e sobrevivência para Minecraft
+descricao: Todos os {{total}} mods do Static Client, as {{total-versoes}} versões, o menu, o editor de HUD, os perfis e os cosméticos. Vem com o Static Launcher, de graça.
 -->
 <div class="intro geode">
   <div class="wrap">
     <div class="head">
-      <h1>Static Client 2.0</h1>
+      <h1>Static Client 2.1</h1>
       <p class="lead">O mod que vem com o Static Launcher: {{total}} mods de PvP, HUD e sobrevivência num menu só. Não tem trapaça e é grátis. Escolha uma versão do tipo Client e clique em Jogar.</p>
-      <p class="note gap-s"><b>Versão {{versao-client}}</b>, que vem com o Static Launcher 3.0. <a href="novidades.html#v3-0-0">O que mudou</a></p>
+      <p class="note gap-s"><b>Versão {{versao-client}}</b>, que vem com o Static Launcher 3.1. <a href="novidades.html#v3-1-0">O que mudou</a></p>
     </div>
     <figure class="gap-m abre">{{img jogo-menu | Menu inicial do Static Client dentro do jogo: Mods, Editar HUD, Cosméticos e Configurações, com a mascote Sora | (max-width: 1180px) 92vw, 1180px | agora}}</figure>
   </div>
@@ -53,7 +53,7 @@ descricao: Todos os {{total}} mods do Static Client, as 11 versões, o menu, o e
       <div class="provador">{{aura guerreiro-lunar | Jogador usando o traje ou a aura escolhida, em movimento}}</div>
       <div>
         <h2>{{cosmeticos}} cosméticos 3D, de graça</h2>
-        <p class="lead gap-s">Modelados do zero para o Static Client, com textura, luz e sombra, e todos se mexem. Os trajes vestem o corpo inteiro e acompanham braços e pernas. Escolha um traje ou uma aura e veja como fica. Eles chegaram no Static Client 2.0.</p>
+        <p class="lead gap-s">Modelados do zero para o Static Client, com textura, luz e sombra, e todos se mexem. Os trajes vestem o corpo inteiro e acompanham braços e pernas. Escolha um traje ou uma aura e veja como fica. Funcionam em todas as versões do client.</p>
         <fieldset class="pick gap-m"><legend>Trajes</legend><div>
           {{vitrine trajes}}
         </div></fieldset>
@@ -93,7 +93,6 @@ descricao: Todos os {{total}} mods do Static Client, as 11 versões, o menu, o e
         <ul class="plain gap-m">
           <li>Quem também usa o Static Client <b>vê a sua capa, as asas e a auréola</b>. O chapéu só você vê.</li>
           <li>Dá para desligar os dois lados: <b>não mostrar os seus</b> e <b>não ver os dos outros</b>.</li>
-          <li>A 1.7.10 não tem cosméticos.</li>
         </ul>
       </div>
       <figure>{{img jogo-cosmeticos | Jogador visto de costas com capa listrada, asas, auréola e cartola | (max-width: 860px) 92vw, 560px}}</figure>
@@ -108,13 +107,13 @@ descricao: Todos os {{total}} mods do Static Client, as 11 versões, o menu, o e
   </div>
 </section>
 
-<section class="layer stone">
+<section class="layer stone" id="versoes">
   {{borda versoes}}{{minerio versoes | 6}}
   <div class="wrap">
     <div class="split wide-r">
       <h2 class="sticky">Versões e atalhos</h2>
       <div>
-        <h3>11 versões do Minecraft</h3>
+        <h3>{{total-versoes}} versões do Minecraft</h3>
         <div class="gap-s">{{versoes}}</div>
         <p class="note gap-s">Todas em Fabric (Legacy Fabric da 1.12.2 para trás). O launcher instala o loader, o Java e a Fabric API quando precisa. Funciona junto com o Sodium nas versões novas e com o OptiFine na 1.8.9, pelo OptiFabric.</p>
         <h3 class="gap-m">Atalhos</h3>

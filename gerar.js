@@ -11,18 +11,30 @@ const Pedacos = require('./fonte/js/pedacos.js');
 
 const SRC = path.join(__dirname, 'fonte'), OUT = path.join(__dirname, 'docs');
 const SITE = 'https://fefeh07.github.io/staticlauncher/';
-const VERSION = '3.0.0';
+const INFO = JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')); // escrito pelo scripts/publish.js --site do launcher
+const VERSION = INFO.versao;
 /** A versão do Static Client que vem com ele. */
-const CLIENT = '2.0.0';
+const CLIENT = '2.1.0';
 /** O instalador público. Enquanto for null, o site diz que o download ainda não foi aberto. */
-const DOWNLOAD = JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')).url ? JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')) : null;
+const DOWNLOAD = INFO.url ? INFO : null;
 /** Contato público (e-mail) para dúvidas, direitos autorais e dados pessoais. Vazio: a página legal sai sem ele e o gerador avisa. */
 const CONTATO = '';
 const MODS = JSON.parse(fs.readFileSync(path.join(SRC, 'mods.json'), 'utf8'));
 const COS = JSON.parse(fs.readFileSync(path.join(SRC, 'cosmeticos.json'), 'utf8'));
 /** A página de aviso legal e privacidade só sai quando o dono aprovar o texto: até lá, nem a página nem os links para ela. */
 const LEGAL = false;
-const CLIENTS = ['1.7.10', '1.8.9', '1.12.2', '1.16.5', '1.17.1', '1.18.2', '1.19.4', '1.20.1', '1.20.4', '1.21.1', '26.3'];
+const CLIENTS = ['1.7.10', '1.8.9', '1.9.4', '1.10.2', '1.11.2', '1.12.2', '1.14.4', '1.15.2', 
+  '1.16.1', '1.16.2', '1.16.3', '1.16.4', '1.16.5', '1.17', '1.17.1', '1.18', '1.18.1', '1.18.2', '1.19', '1.19.1', '1.19.2', '1.19.3', '1.19.4', 
+  '1.20', '1.20.1', '1.20.2', '1.20.3', '1.20.4', '1.20.5', '1.20.6', '1.21', '1.21.1', '1.21.2', '1.21.3', '1.21.4', '1.21.5', '1.21.6', '1.21.7', '1.21.8', '1.21.10', '1.21.11', 
+  '26.1', '26.1.1', '26.1.2', '26.2', '26.3', '26.4', '26.4.1'];
+/** As versões juntas por família, da mais nova para a mais antiga: "1.20 a 1.20.6". Onde falta uma no meio, a família se divide. */
+const FAMILIAS = Object.values(CLIENTS.reduce((o, v, i) => {
+  const p = v.split('.').map(Number), a = (CLIENTS[i - 1] || '').split('.').map(Number);
+  if (p[0] !== 26 && p[1] === a[1] && p[2] !== (a[2] || 0) + 1) o.pula = (o.pula || 0) + 1;
+  const k = p[0] === 26 ? 'n26' : 'v' + p[1] + '-' + (o.pula || 0);
+  (o.l[k] = o.l[k] || []).push(v);
+  return o;
+}, { l: {} }).l).reverse().map((l) => (l.length > 2 ? l[0] + ' a ' + l[l.length - 1] : l.join(' e ')));
 
 const TEMAS = [['esmeralda', 'Esmeralda', '#1A1C1E', '#EEF1F0', '#3CCB8B'], ['neve', 'Neve', '#F3F6F4', '#17201C', '#0B7D56'], ['azul', 'Azul', '#06080D', '#E6EBF5', '#2F7BFF'],
   ['industrial', 'Industrial', '#000000', '#E8E8E8', '#C6FF4A'], ['ambar', 'Âmbar', '#000000', '#E8E8E8', '#FFB800'], ['terminal', 'Terminal', '#000000', '#E8E8E8', '#00E676'],
@@ -208,7 +220,8 @@ const blocks = {
   minerio: (seed, n) => ores(seed, Number(n)),
   img: (name, alt, sizes, now) => img(name, alt, sizes, now === 'agora'),
   temas: () => TEMAS.map(([id, nome, bg, ink, sig], i) => '<label><input type="radio" name="tema" value="' + id + '"' + (i ? '' : ' checked') + '><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v20H0z" fill="' + bg + '"/><path d="M0 0h20v20H0z" fill="none" stroke="#888" stroke-width="1.6"/><path d="M4 5h12v3H4z" fill="' + ink + '"/><path d="M4 11h7v5H4z" fill="' + sig + '"/></svg>' + nome + '</label>').join('\n          '),
-  versoes: () => '<ul class="chips">' + CLIENTS.map((v) => '<li>' + v + '</li>').join('') + '</ul>',
+  'total-versoes': () => String(CLIENTS.length),
+  versoes: (como) => '<ul class="chips">' + (como === 'juntas' ? FAMILIAS : [...CLIENTS].reverse()).map((v) => '<li>' + v + '</li>').join('') + '</ul>',
   mods: () => '<ul class="modlist" id="lista-mods">' + MODS.map((m) => '<li data-cat="' + m.cat + '"><h3>' + esc(m.nome) + '</h3><p>' + esc(m.desc) + '</p><span>' + CAT[m.cat] + '</span></li>').join('\n') + '</ul>',
   contagem: (c) => String(MODS.filter((m) => m.cat === c).length),
   'botao-baixar': () => (DOWNLOAD
