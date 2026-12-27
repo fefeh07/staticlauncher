@@ -14,7 +14,7 @@ const SITE = 'https://fefeh07.github.io/staticlauncher/';
 const INFO = JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')); // escrito pelo scripts/publish.js --site do launcher
 const VERSION = INFO.versao;
 /** A versão do Static Client que vem com ele. */
-const CLIENT = '2.1.0';
+const CLIENT = '2.1.1';
 /** O instalador público. Enquanto for null, o site diz que o download ainda não foi aberto. */
 const DOWNLOAD = INFO.url ? INFO : null;
 /** Contato público (e-mail) para dúvidas, direitos autorais e dados pessoais. Vazio: a página legal sai sem ele e o gerador avisa. */
