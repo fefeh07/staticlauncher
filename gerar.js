@@ -14,7 +14,7 @@ const SITE = 'https://fefeh07.github.io/staticlauncher/';
 const INFO = JSON.parse(fs.readFileSync(path.join(SRC, 'download.json'), 'utf8')); // escrito pelo scripts/publish.js --site do launcher
 const VERSION = INFO.versao;
 /** A versão do Static Client que vem com ele. */
-const CLIENT = '2.2.0';
+const CLIENT = '2.3.0';
 /** O instalador público. Enquanto for null, o site diz que o download ainda não foi aberto. */
 const DOWNLOAD = INFO.url ? INFO : null;
 /** Contato público (e-mail) para dúvidas, direitos autorais e dados pessoais. Vazio: a página legal sai sem ele e o gerador avisa. */
@@ -207,8 +207,8 @@ const blocks = {
   'legal-servico': () => (LEGAL ? '<p class="gap-s"><a class="more" href="legal.html#servico">Tudo o que o serviço guarda</a></p>' : ''),
   /** Aura grande que se mexe: a imagem parada vem no HTML e o site.js troca pela animada quando ela está na tela. */
   aura: (id, alt, now) => '<img class="aura" src="img/cos/a/' + id + '.webp" data-aura="' + id + '" width="420" height="420" alt="' + esc(alt) + '"' + (now ? '' : ' loading="lazy"') + ' decoding="async">',
-  vitrine: (quais) => (quais === 'trajes' ? ['guerreiro-lunar', 'cavaleiro-solar', 'samurai-carmesim', 'armadura-dragao', 'mago-arcano', 'androide-neon']
-    : ['supernova', 'lua-cheia', 'sol-radiante', 'saturno', 'jardim-lunar', 'dragao-chamas', 'juramento', 'buraco-negro', 'jardim', 'eclipse', 'fenix-astral', 'aurora']).map((id) => {
+  vitrine: (quais) => (quais === 'trajes' ? ['guerreiro-lunar', 'cavaleiro-solar', 'samurai-carmesim', 'armadura-dragao', 'mago-arcano', 'androide-neon', 'valquiria', 'serpente-emplumada', 'espirito-raposa', 'sentinela-sol', 'raio-ciano', 'cometa-flamejante']
+    : ['renascer', 'rosa-cosmica', 'dragao-gelo', 'mar-estrelas', 'supernova', 'lua-cheia', 'sol-radiante', 'saturno', 'jardim-lunar', 'dragao-chamas', 'juramento', 'buraco-negro', 'jardim', 'eclipse', 'fenix-astral', 'aurora']).map((id) => {
     const m = COS.modelos.find((x) => x[0] === id);
     return '<label><input type="radio" name="aura" value="' + id + '"' + (id === 'guerreiro-lunar' ? ' checked' : '') + '><img src="img/cos/' + id + '.webp" width="56" height="56" alt="" loading="lazy" decoding="async">' + esc(m[1]) + '</label>';
   }).join('\n          '),
