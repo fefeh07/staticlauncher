@@ -366,6 +366,27 @@ html:not(.js) .mexe { display: none; }
 .modlist li[hidden] { display: none; }
 .count { color: var(--dim); min-height: 1.6em; margin-bottom: 14px; }
 
+/* reportar bug */
+.bug { display: grid; gap: 24px; }
+.campo { min-width: 0; }
+.campo label { display: block; margin-bottom: 8px; font-weight: 700; }
+.campo small { font-weight: 400; font-size: 0.92em; color: var(--dim); }
+.campo :is(input, select, textarea) { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #7E8789; border-radius: 7px; background: #1A1C1E; color: var(--ink); font: inherit; }
+.campo textarea { padding-block: 12px; line-height: 1.5; resize: vertical; }
+.campo ::placeholder { color: #98A19F; opacity: 1; }
+.campo [aria-invalid] { border-color: #FF9C8F; box-shadow: 0 0 0 1px #FF9C8F; }
+.erro, .aviso.ruim { color: #FF9C8F; }
+.erro:not(:empty) { margin-top: 7px; font-size: 0.95rem; }
+.dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; align-items: end; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.acoes .btn { border: 0; font: 700 1rem/1.2 "Rubik", sans-serif; cursor: pointer; }
+.btn.calmo { background: #3A4044; color: var(--ink); }
+.btn.calmo:hover { background: #474E53; }
+.aviso { min-height: 1.6em; }
+.bug-dicas h2 { font-size: 1.5rem; }
+html:not(.js) .bug > :not(noscript) { display: none; }
+@media (max-width: 560px) { .dupla { grid-template-columns: minmax(0, 1fr); } .acoes .btn { width: 100%; } }
+
 .rel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px var(--gap); padding: 44px 0; border-top: 1px solid var(--rule); }
 .rel h2 { font: 700 2rem/1.1 var(--num); letter-spacing: 0; color: var(--sig); }
 .rel .lead { margin-bottom: 18px; color: var(--ink); }
@@ -516,7 +537,7 @@ html.troca-ceu::view-transition-new(astro) { animation: nasce 0.52s var(--out) 0
 body:not(.p-index) .foot .wrap { border-top-color: transparent; }
 @media (max-width: 1080px) { html[data-ceu="noite"] .cloud { width: 4px; } html[data-ceu="noite"] .cloud.a { display: none; } html[data-ceu="noite"] .cloud.b { top: 96px; box-shadow: -190px 4px #fff, -110px 22px #fff, -48px -6px #fff, 30px 24px #fff; } }
 .top .brand, .top nav a { white-space: nowrap; }
-@media (min-width: 861px) and (max-width: 980px) { .top { gap: 12px; } .top nav { gap: 0; } .top nav a:not(.btn) { padding: 11px 9px; } .top nav .btn { margin-left: 8px; padding-inline: 14px; } }
+@media (min-width: 861px) and (max-width: 1060px) { .top { gap: 10px; } .top nav { gap: 0; } .top nav a:not(.btn) { padding: 11px 7px; font-size: 0.95rem; } .top nav .btn { margin-left: 6px; padding-inline: 13px; } }
 @media (max-width: 340px) { .top { gap: 8px; } .menu-btn { padding-inline: 12px; } }
 
 /* ---------- cosméticos: vitrine das auras, fotos do jogo e galeria ---------- */

@@ -1,0 +1,58 @@
+<!--
+titulo: Reportar bug | Static Launcher
+descricao: Achou um defeito no Static Launcher, no Static Client ou no site? Conte o que aconteceu e envie por e-mail.
+-->
+<div class="intro stone">
+  <div class="wrap"><div class="head">
+    <h1>Reportar bug</h1>
+    <p class="lead">Conte o que deu errado. O site monta o e-mail para <a href="mailto:staticlauncher@gmail.com?subject=%5BBug%5D%20">staticlauncher@gmail.com</a>, e você confere e envia da sua conta.</p>
+  </div></div>
+</div>
+<section class="layer stone guide">
+<div class="wrap split wide-l">
+  <form class="bug" id="bug" novalidate>
+    <div class="campo"><label for="bug-onde">Onde aconteceu</label>
+      <select id="bug-onde">
+        <option value="Visual">Visual: algo aparece errado no jogo</option>
+        <option value="Jogo fechou">O jogo fechou ou não abre</option>
+        <option value="Mods">Mods, texturas ou shaders</option>
+        <option value="Conta e skin">Conta, skin ou amigos</option>
+        <option value="Launcher">No próprio launcher</option>
+        <option value="Instalação">Baixar ou instalar</option>
+        <option value="Desempenho">Desempenho</option>
+        <option value="Site">Neste site</option>
+        <option value="Outro">Outro</option>
+      </select></div>
+    <div class="campo"><label for="bug-titulo">Título</label>
+      <input id="bug-titulo" type="text" maxlength="100" autocomplete="off" placeholder="Exemplo: a aura some perto da água" aria-describedby="bug-titulo-erro">
+      <p class="erro" id="bug-titulo-erro"></p></div>
+    <div class="campo"><label for="bug-texto">O que aconteceu</label>
+      <textarea id="bug-texto" rows="7" maxlength="3000" placeholder="O que você estava fazendo, o que apareceu e o que deveria aparecer." aria-describedby="bug-texto-erro"></textarea>
+      <p class="erro" id="bug-texto-erro"></p></div>
+    <div class="dupla">
+      <div class="campo"><label for="bug-launcher">Versão do launcher <small>(opcional)</small></label>
+        <input id="bug-launcher" type="text" maxlength="20" autocomplete="off" placeholder="Exemplo: {{versao}}"></div>
+      <div class="campo"><label for="bug-jogo">Versão do Minecraft <small>(opcional)</small></label>
+        <input id="bug-jogo" type="text" maxlength="20" autocomplete="off" placeholder="Exemplo: 1.21.11"></div>
+    </div>
+    <div class="acoes">
+      <button class="btn" type="submit">Abrir no Gmail</button>
+      <button class="btn calmo" type="button" id="bug-programa">Abrir no app de e-mail</button>
+      <button class="btn calmo" type="button" id="bug-copiar">Copiar tudo</button>
+    </div>
+    <p class="aviso" id="bug-aviso" role="status"></p>
+    <noscript><p class="note">O formulário precisa de JavaScript. Sem ele, escreva direto para staticlauncher@gmail.com.</p></noscript>
+  </form>
+  <div class="bug-dicas">
+    <h2>O que ajuda a resolver</h2>
+    <ul class="plain gap-s">
+      <li><b>Print ou vídeo:</b> anexe no e-mail antes de enviar.</li>
+      <li><b>Como repetir:</b> diga os passos até o defeito aparecer.</li>
+      <li><b>Mods e shaders:</b> conte se havia algum instalado além dos que já vêm.</li>
+    </ul>
+    <p class="note gap-s">Se o launcher abre, prefira a aba <b>Reportar bug</b> dele: ela já junta as versões e os últimos erros do jogo.</p>
+    <p class="note gap-s">Este site não guarda o que você escreve aqui. Nunca mande a sua senha.</p>
+    <p class="gap-s"><a class="more" href="guia.html#problemas">Ver soluções no guia</a></p>
+  </div>
+</div>
+</section>

@@ -135,7 +135,7 @@ function cristais(seed) {
 }
 
 const LOGO = '<svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><path d="M64.0 10.0 L110.8 37.0 L110.8 91.0 L64.0 118.0 L17.2 91.0 L17.2 37.0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><path d="M64 16 95 64 64 112 33 64Z" fill="currentColor"/><path d="M64 16 64 64 33 64Z" fill="#FFFFFF" fill-opacity=".5"/><path d="M64 64 95 64 64 112Z" fill="#000000" fill-opacity=".38"/><path d="M64 46 67.6 60.4 82 64 67.6 67.6 64 82 60.4 67.6 46 64 60.4 60.4Z" fill="#FFFFFF"/></svg>';
-const NAV = [['index.html#recursos', 'Recursos'], ['client.html', 'Static Client'], ['guia.html', 'Guia'], ['novidades.html', 'Novidades']];
+const NAV = [['index.html#recursos', 'Recursos'], ['client.html', 'Static Client'], ['guia.html', 'Guia'], ['novidades.html', 'Novidades'], ['bug.html', 'Reportar bug']];
 
 function page(file, meta, body) {
   const url = SITE + (file === 'index.html' ? '' : file);
@@ -188,7 +188,7 @@ ${body}
     <p class="mexe"><button type="button" aria-pressed="true">Animações ligadas</button></p>
   </div>
 </footer>
-${file === 'index.html' ? '<script src="js/cenario.js" defer></script>\n<script src="js/pedacos.js" defer></script>\n' : ''}<script src="js/site.js" defer></script>
+${file === 'index.html' ? '<script src="js/cenario.js" defer></script>\n<script src="js/pedacos.js" defer></script>\n' : ''}<script src="js/site.js" defer></script>${file === 'bug.html' ? '\n<script src="js/bug.js" defer></script>' : ''}
 </body>
 </html>
 `;

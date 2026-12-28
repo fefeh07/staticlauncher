@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR" data-ceu="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Reportar bug | Static Launcher</title>
+<meta name="description" content="Achou um defeito no Static Launcher, no Static Client ou no site? Conte o que aconteceu e envie por e-mail.">
+<link rel="canonical" href="https://fefeh07.github.io/staticlauncher/bug.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Static Launcher">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Reportar bug | Static Launcher">
+<meta property="og:description" content="Achou um defeito no Static Launcher, no Static Client ou no site? Conte o que aconteceu e envie por e-mail.">
+<meta property="og:url" content="https://fefeh07.github.io/staticlauncher/bug.html">
+<meta property="og:image" content="https://fefeh07.github.io/staticlauncher/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Static Launcher: qualquer Minecraft com um clique">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone.png" type="image/png" sizes="64x64">
+<link rel="preload" href="fonts/rubik-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/ceu.js"></script>
+</head>
+<body class="p-bug">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><path d="M64.0 10.0 L110.8 37.0 L110.8 91.0 L64.0 118.0 L17.2 91.0 L17.2 37.0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><path d="M64 16 95 64 64 112 33 64Z" fill="currentColor"/><path d="M64 16 64 64 33 64Z" fill="#FFFFFF" fill-opacity=".5"/><path d="M64 64 95 64 64 112Z" fill="#000000" fill-opacity=".38"/><path d="M64 46 67.6 60.4 82 64 67.6 67.6 64 82 60.4 67.6 46 64 60.4 60.4Z" fill="#FFFFFF"/></svg><span>Static Launcher <small>3.2</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
+    <a href="index.html#recursos">Recursos</a>
+    <a href="client.html">Static Client</a>
+    <a href="guia.html">Guia</a>
+    <a href="novidades.html">Novidades</a>
+    <a href="bug.html" aria-current="page">Reportar bug</a>
+    <a class="btn small" href="index.html#baixar">Baixar</a>
+  </nav>
+</header>
+<main id="conteudo">
+<div class="intro stone">
+  <div class="wrap"><div class="head">
+    <h1>Reportar bug</h1>
+    <p class="lead">Conte o que deu errado. O site monta o e-mail para <a href="mailto:staticlauncher@gmail.com?subject=%5BBug%5D%20">staticlauncher@gmail.com</a>, e você confere e envia da sua conta.</p>
+  </div></div>
+</div>
+<section class="layer stone guide">
+<div class="wrap split wide-l">
+  <form class="bug" id="bug" novalidate>
+    <div class="campo"><label for="bug-onde">Onde aconteceu</label>
+      <select id="bug-onde">
+        <option value="Visual">Visual: algo aparece errado no jogo</option>
+        <option value="Jogo fechou">O jogo fechou ou não abre</option>
+        <option value="Mods">Mods, texturas ou shaders</option>
+        <option value="Conta e skin">Conta, skin ou amigos</option>
+        <option value="Launcher">No próprio launcher</option>
+        <option value="Instalação">Baixar ou instalar</option>
+        <option value="Desempenho">Desempenho</option>
+        <option value="Site">Neste site</option>
+        <option value="Outro">Outro</option>
+      </select></div>
+    <div class="campo"><label for="bug-titulo">Título</label>
+      <input id="bug-titulo" type="text" maxlength="100" autocomplete="off" placeholder="Exemplo: a aura some perto da água" aria-describedby="bug-titulo-erro">
+      <p class="erro" id="bug-titulo-erro"></p></div>
+    <div class="campo"><label for="bug-texto">O que aconteceu</label>
+      <textarea id="bug-texto" rows="7" maxlength="3000" placeholder="O que você estava fazendo, o que apareceu e o que deveria aparecer." aria-describedby="bug-texto-erro"></textarea>
+      <p class="erro" id="bug-texto-erro"></p></div>
+    <div class="dupla">
+      <div class="campo"><label for="bug-launcher">Versão do launcher <small>(opcional)</small></label>
+        <input id="bug-launcher" type="text" maxlength="20" autocomplete="off" placeholder="Exemplo: 3.2.0"></div>
+      <div class="campo"><label for="bug-jogo">Versão do Minecraft <small>(opcional)</small></label>
+        <input id="bug-jogo" type="text" maxlength="20" autocomplete="off" placeholder="Exemplo: 1.21.11"></div>
+    </div>
+    <div class="acoes">
+      <button class="btn" type="submit">Abrir no Gmail</button>
+      <button class="btn calmo" type="button" id="bug-programa">Abrir no app de e-mail</button>
+      <button class="btn calmo" type="button" id="bug-copiar">Copiar tudo</button>
+    </div>
+    <p class="aviso" id="bug-aviso" role="status"></p>
+    <noscript><p class="note">O formulário precisa de JavaScript. Sem ele, escreva direto para staticlauncher@gmail.com.</p></noscript>
+  </form>
+  <div class="bug-dicas">
+    <h2>O que ajuda a resolver</h2>
+    <ul class="plain gap-s">
+      <li><b>Print ou vídeo:</b> anexe no e-mail antes de enviar.</li>
+      <li><b>Como repetir:</b> diga os passos até o defeito aparecer.</li>
+      <li><b>Mods e shaders:</b> conte se havia algum instalado além dos que já vêm.</li>
+    </ul>
+    <p class="note gap-s">Se o launcher abre, prefira a aba <b>Reportar bug</b> dele: ela já junta as versões e os últimos erros do jogo.</p>
+    <p class="note gap-s">Este site não guarda o que você escreve aqui. Nunca mande a sua senha.</p>
+    <p class="gap-s"><a class="more" href="guia.html#problemas">Ver soluções no guia</a></p>
+  </div>
+</div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="brand"><svg viewBox="0 0 128 128" width="30" height="30" aria-hidden="true"><path d="M64.0 10.0 L110.8 37.0 L110.8 91.0 L64.0 118.0 L17.2 91.0 L17.2 37.0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><path d="M64 16 95 64 64 112 33 64Z" fill="currentColor"/><path d="M64 16 64 64 33 64Z" fill="#FFFFFF" fill-opacity=".5"/><path d="M64 64 95 64 64 112Z" fill="#000000" fill-opacity=".38"/><path d="M64 46 67.6 60.4 82 64 67.6 67.6 64 82 60.4 67.6 46 64 60.4 60.4Z" fill="#FFFFFF"/></svg><span>Static Launcher 3.2.0</span></p>
+    <nav aria-label="Rodapé"><a href="index.html#recursos">Recursos</a><a href="client.html">Static Client</a><a href="guia.html">Guia</a><a href="novidades.html">Novidades</a><a href="bug.html">Reportar bug</a><a href="index.html#perguntas">Perguntas</a></nav>
+    <p><b>Não é um produto oficial do Minecraft. Não é aprovado pela Mojang ou pela Microsoft nem associado a elas.</b> <span lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</span></p>
+    <p>© 2026 fefeh07. Todos os direitos reservados. O nome, a marca e o conteúdo do Minecraft são da Mojang e da Microsoft.</p>
+    <p class="mexe"><button type="button" aria-pressed="true">Animações ligadas</button></p>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+<script src="js/bug.js" defer></script>
+</body>
+</html>
